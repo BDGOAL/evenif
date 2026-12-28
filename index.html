@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>evenif｜2026 年 12 月營銷月報（11/29 – 12/28）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ═══════════════════════════════════════════════════════════════
      evenif 2026 年 12 月營銷月報（11/29 – 12/28）
      報告模板正本：R04 月度運營 / Monthly Ops（report-04.zh.html）
-     色彩系統：PORCELAIN 青瓷藍階（單一色系，INK_BOOST 加墨）
+     色彩系統：EVENIF 品牌自訂色板（暖米紙底 #F4F0EA · 炭焙墨 #2D2926 · 可可棕 #5A4030 · 暖陶棕 #8D6B56）
      頁內圖型（全數來自 Lupi Basics 正本）：
        圖A  F2 Hairline Line · basics-gallery.html（30日逐日淨銷售額）
        圖B  F6 Paired Rungs  · basics-gallery.html（今昔營收結構對比）
@@ -18,86 +18,89 @@
        圖D  F5 Tick Rows     · basics-gallery.html（核心商品淨銷售額排行）
      ═══════════════════════════════════════════════════════════════ */
   :root{
-    --bg:#F7F2EB; --ink:#081F5C; --muted:rgba(8,31,92,.62); --faint:rgba(8,31,92,.34); --grid:rgba(8,31,92,.16);
-    --num:'Oswald','Noto Sans TC',sans-serif;
+    --bg:#F4F0EA; --paper:#FBF8F3; --ink:#2D2926; --brown:#5A4030; --brown-2:#7A5A46; --brown-soft:#8D6B56;
+    --muted:#6A615A; --faint:rgba(90,64,48,.46); --line:#D9CFC3; --grid:rgba(90,64,48,.18);
+    --serif:'Noto Serif TC',Georgia,serif;
+    --num:'Cormorant Garamond',Georgia,'Noto Serif TC',serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--bg);color:var(--ink);font-family:'Inter','Noto Sans TC',sans-serif;
     -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums lining-nums;
     display:flex;justify-content:center;padding:56px 24px}
-  .sheet{width:1080px;max-width:1080px;display:grid;grid-template-columns:110px 1fr}
+  .sheet{width:1080px;max-width:1080px;display:grid;grid-template-columns:112px 1fr}
 
-  /* ── 書脊 ── */
-  .spine{position:relative;border-right:1px solid var(--ink)}
-  .spine .t{position:absolute;top:0;left:14px;writing-mode:vertical-rl;
-    font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:52px;line-height:1.1;
-    letter-spacing:.08em;white-space:nowrap}
+  /* ── 書脊（evenif 日系選物誌明體直書）── */
+  .spine{position:relative;border-right:1px solid rgba(90,64,48,.38)}
+  .spine .t{position:absolute;top:0;left:16px;writing-mode:vertical-rl;
+    font-family:var(--serif);font-weight:600;font-size:48px;line-height:1.15;
+    letter-spacing:.14em;white-space:nowrap;color:var(--brown)}
   .spine .b{position:absolute;bottom:0;left:48px;writing-mode:vertical-rl;
-    font-size:9px;font-weight:700;letter-spacing:.26em;color:var(--muted)}
+    font-family:var(--num);font-size:11px;font-weight:700;letter-spacing:.32em;color:var(--muted)}
 
-  .content{padding-left:40px}
+  .content{padding-left:42px}
 
   /* ── 頂注 ── */
-  .tophead{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--ink);
-    padding-bottom:10px;margin-bottom:36px;flex-wrap:wrap}
-  .tophead .site{font-family:var(--num);font-weight:600;font-size:14px;
-    letter-spacing:.1em;text-transform:uppercase}
+  .tophead{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid rgba(90,64,48,.38);
+    padding-bottom:12px;margin-bottom:36px;flex-wrap:wrap}
+  .tophead .site{font-family:var(--num);font-weight:700;font-size:22px;
+    letter-spacing:.08em;color:var(--brown);line-height:1}
   .tophead .sep{color:var(--faint)}
-  .tophead .tag{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
-  .tophead .warn{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.08em;
-    color:#334EAC;border:1px solid rgba(51,78,172,.35);padding:2px 8px;border-radius:999px}
+  .tophead .tag{font-size:10.5px;font-weight:500;letter-spacing:.08em;color:var(--muted)}
+  .tophead .warn{margin-left:auto;font-size:9.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--brown);background:var(--paper);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
 
-  /* ── 節標題：右對齊 + 引線 ── */
+  /* ── 節標題：右對齊 + 溫潤引線 ── */
   .secthead{display:flex;align-items:baseline;gap:14px;margin:40px 0 8px}
-  .secthead .line{flex:1;border-top:1px solid var(--ink)}
-  .secthead .t{font-family:'Noto Sans TC',sans-serif;font-weight:700;font-size:15px;
-    letter-spacing:.18em}
+  .secthead .line{flex:1;border-top:1px solid rgba(90,64,48,.32)}
+  .secthead .t{font-family:var(--serif);font-weight:600;font-size:15.5px;
+    letter-spacing:.2em;color:var(--brown)}
   .secthead.first{margin-top:0}
 
-  .claim{font-size:13.5px;font-weight:700;color:var(--ink);margin:4px 0 2px;line-height:1.45}
-  .subclaim{font-size:10.5px;color:var(--muted);margin-bottom:8px;line-height:1.5}
+  .claim{font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--ink);margin:4px 0 4px;line-height:1.5;letter-spacing:.02em}
+  .subclaim{font-size:10.5px;color:var(--muted);margin-bottom:10px;line-height:1.6}
   .fig svg{width:100%;height:auto;display:block}
   svg text{font-family:'Inter','Noto Sans TC',sans-serif}
-  .srcline{font-size:9px;font-weight:600;letter-spacing:.09em;
+  .srcline{font-size:9px;font-weight:500;letter-spacing:.09em;
     color:var(--faint);margin-top:6px}
 
   .duo{display:grid;grid-template-columns:1.18fr 1fr;gap:42px;align-items:start}
 
   /* ── 底部統計行 ── */
   .stats{display:grid;grid-template-columns:.92fr .95fr 1.25fr 1.15fr;gap:0;margin-top:14px;
-    border-top:1px solid var(--ink)}
+    border-top:1px solid rgba(90,64,48,.38)}
   .stats>div{padding:22px 18px 6px;border-right:1px dotted var(--faint)}
   .stats>div:first-child{padding-left:0}
   .stats>div:last-child{border-right:0;padding-right:0}
   .stats .kpi{margin-bottom:18px}
-  .stats .kpi .v{font-family:var(--num);font-weight:700;font-size:34px;line-height:1.05}
-  .stats .kpi .v.missing{font-size:26px;color:#334EAC;letter-spacing:.04em}
-  .stats .kpi .r{font-size:10px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.4}
-  .stats .kpi .l{font-size:9.5px;font-weight:600;letter-spacing:.1em;
-    color:var(--faint);margin-top:3px}
-  .stats h4{font-family:'Noto Sans TC',sans-serif;font-weight:700;font-size:12.5px;
-    letter-spacing:.12em;margin-bottom:10px}
+  .stats .kpi .v{font-family:var(--num);font-weight:700;font-size:38px;line-height:1;color:var(--brown);letter-spacing:-.01em}
+  .stats .kpi .v.missing{font-size:26px;color:var(--brown-2);letter-spacing:.04em}
+  .stats .kpi .r{font-size:10px;font-weight:600;color:var(--ink);opacity:.78;margin-top:5px;line-height:1.45}
+  .stats .kpi .l{font-size:9.5px;font-weight:500;letter-spacing:.1em;
+    color:var(--muted);margin-top:3px}
+  .stats h4{font-family:var(--serif);font-weight:600;font-size:13px;
+    letter-spacing:.14em;margin-bottom:10px;color:var(--brown)}
   .ranked .row{display:flex;gap:10px;align-items:baseline;padding:8px 0;
     border-bottom:1px dotted var(--faint)}
   .ranked .row:last-child{border-bottom:0}
-  .ranked .n{font-family:var(--num);font-weight:700;font-size:21px;min-width:44px;color:var(--ink)}
-  .ranked .d{font-size:10px;line-height:1.62;color:var(--muted)}
-  .ranked .d b{color:var(--ink)}
+  .ranked .n{font-family:var(--num);font-weight:700;font-size:24px;min-width:52px;color:var(--brown)}
+  .ranked .d{font-size:10px;line-height:1.65;color:var(--muted)}
+  .ranked .d b{color:var(--ink);font-weight:600}
 
-  /* ── 行動清單細條（附於頁腳前，維持單頁版心與 Porcelain 語言）── */
-  .actions{margin-top:32px;border-top:1px solid var(--ink);padding-top:16px;
-    display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .act .badge{display:inline-block;font-family:var(--num);font-size:10px;font-weight:700;
-    letter-spacing:.14em;padding:2px 7px;border:1px solid var(--ink);margin-bottom:7px}
-  .act .badge.fix{background:#081F5C;color:#F7F2EB}
-  .act .badge.inv{background:#334EAC;color:#F7F2EB;border-color:#334EAC}
-  .act .badge.test{background:transparent;color:#081F5C}
-  .act .badge.hold{background:transparent;color:#334EAC;border-color:#7096D1}
-  .act h5{font-size:11px;font-weight:700;margin-bottom:4px;line-height:1.4}
-  .act p{font-size:9.5px;color:var(--muted);line-height:1.6}
+  /* ── 行動清單細條（溫潤紙卡 + evenif 可可棕層級）── */
+  .actions{margin-top:30px;border-top:1px solid rgba(90,64,48,.38);padding-top:18px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .act{background:var(--paper);border:1px solid var(--line);padding:14px 14px 13px}
+  .act .badge{display:inline-block;font-family:'Inter',sans-serif;font-size:9px;font-weight:700;
+    letter-spacing:.16em;padding:2px 8px;border:1px solid var(--brown);margin-bottom:8px}
+  .act .badge.fix{background:var(--brown);color:var(--paper)}
+  .act .badge.inv{background:var(--brown-2);color:var(--paper);border-color:var(--brown-2)}
+  .act .badge.test{background:transparent;color:var(--brown)}
+  .act .badge.hold{background:transparent;color:var(--brown-2);border-color:var(--brown-soft)}
+  .act h5{font-family:var(--serif);font-size:11.5px;font-weight:600;margin-bottom:5px;line-height:1.45;color:var(--ink)}
+  .act p{font-size:9.5px;color:var(--muted);line-height:1.62}
 
-  .foot{margin-top:34px;border-top:1px solid var(--ink);padding-top:12px;
-    display:flex;justify-content:space-between;gap:16px;font-size:9px;font-weight:600;
+  .foot{margin-top:30px;border-top:1px solid rgba(90,64,48,.38);padding-top:12px;
+    display:flex;justify-content:space-between;gap:16px;font-size:9px;font-weight:500;
     letter-spacing:.08em;color:var(--muted)}
 
   /* ── 動畫 ── */
@@ -129,8 +132,8 @@
 
   <div class="content">
     <div class="tophead">
-      <span class="site">evenifhk.com</span><span class="sep">|</span>
-      <span class="tag">2026/11/29 – 12/28（對比 10/30 – 11/28 · 港幣 HKD · HKT）</span>
+      <span class="site">evenif</span><span class="sep">|</span>
+      <span class="tag">PERFORMANCE REVIEW · 2026/11/29 – 12/28（對比 10/30 – 11/28 · HKD · HKT）</span>
       <span class="warn">SHOPIFY × META ADS 完整雙平台對帳</span>
     </div>
 
@@ -151,12 +154,12 @@
         <div class="claim">新客營收躍升 223% 強勁擴張，回購客群具備高價值喚醒空間</div>
         <div class="subclaim">新客 AOV 穩升 19% 至 HK$779，折扣率優化收窄 3.1 個百分點；回購客單價現為 HK$1,067（上期 HK$2,117），下月可透過專屬套組放大複購價值。</div>
         <div class="fig"><svg id="pairrungs" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"></svg></div>
-        <div class="srcline">F6 PAIRED RUNGS · 一檔 = HK$500 · 淡藍 = 上期（10/30–11/28）· 深藍 = 本期（11/29–12/28）</div>
+        <div class="srcline">F6 PAIRED RUNGS · 一檔 = HK$500 · 淺砂棕 = 上期（10/30–11/28）· 深可可 = 本期（11/29–12/28）</div>
       </div>
       <div>
         <!-- ══ 圖C · F4 Tick Donut：訂單歸因淨銷售額 100% 構成 ══
              模板：basics-gallery.html · "Where the traffic comes from" -->
-        <div class="claim">付費 Meta 帶動近半營收，IG Bio（Linktree）展現極高精準轉化</div>
+        <div class="claim">付費 Meta 帶動近半營收，IG Bio 展現高客單精準轉化</div>
         <div class="subclaim">Shopify 最後點擊錄得付費 Meta 15 單，Linktree 28 訪客貢獻 5 單 HK$6,877（客單 HK$1,375）；與 Meta 7 日歸因 22 單（ROAS 3.09x）形成良好協同。</div>
         <div class="fig"><svg id="donut" viewBox="0 0 330 300" preserveAspectRatio="xMidYMid meet"></svg></div>
         <div class="srcline">F4 TICK DONUT · 一格 = 淨銷售額 1% · 總計 HK$22,273.26 · 來源：SHOPIFY</div>
@@ -172,7 +175,7 @@
         <div class="kpi"><div class="v">1.31%</div><div class="r">+78.6% MoM · 進店結帳率 73.4%</div><div class="l">網店轉換率（1,983 Sessions）</div></div>
       </div>
       <div>
-        <div class="kpi"><div class="v">3.40x</div><div class="r">+30.3% MoM · nCAC $344 (-64%)</div><div class="l">全店綜合投產比 BLENDED MER</div></div>
+        <div class="kpi"><div class="v">3.40x</div><div class="r">+30.3% MoM（上期 2.61x）</div><div class="l">全店綜合 MER · nCAC $344 (-64%)</div></div>
         <div class="kpi"><div class="v">3.09x</div><div class="r">+191.5% MoM · 22 單 · CPA $298</div><div class="l">META 廣告 ROAS（CPA -69%）</div></div>
         <div class="kpi"><div class="v">$6,545</div><div class="r">-1.1% MoM · CPM $93.5 (-8%)</div><div class="l">META 廣告花費（觸及 25,360）</div></div>
       </div>
@@ -210,7 +213,7 @@
       </div>
       <div class="act">
         <span class="badge hold">SYNC</span>
-        <h5>統一 UTM 追蹤並活用 Threads 紅利</h5>
+        <h5>統一 UTM 追蹤與 Threads 再行銷</h5>
         <p>為全線 Meta 廣告補齊標準 UTM 參數讓雙平台歸因更精準對接；同步為表現亮眼的 Threads（6.09x）與聖誕週 767 位訪客配置再行銷。</p>
       </div>
     </div>
@@ -223,11 +226,15 @@
 </div>
 
 <script>
-/* ── PORCELAIN 青瓷色板與工具函數（源自 lieflat-charts R04 正本）── */
-const BG='#F7F2EB',TXT='#081F5C',MUT='rgba(8,31,92,.62)',LAB='rgba(8,31,92,.76)',FAINT='rgba(8,31,92,.34)';
-const FLOOR='rgba(8,31,92,.24)',QUIET='rgba(8,31,92,.15)',GRID='rgba(8,31,92,.16)';
-const DATA='#334EAC',DATA2='#7096D1',HERO='#081F5C',FAINTDATA='#BAD6EB';
-const CAT4=['#081F5C','#334EAC','#7096D1','#BAD6EB'];
+/* ── EVENIF 品牌自訂色板 CUSTOM（暖米紙底 × 可可棕單色相明度梯）── */
+const CUSTOM={
+  BG:'#F4F0EA', PAPER:'#FBF8F3', TXT:'#2D2926',
+  MUT:'#6A615A', LAB:'#473D36', FAINT:'rgba(90,64,48,.48)',
+  FLOOR:'rgba(90,64,48,.28)', QUIET:'rgba(90,64,48,.16)', GRID:'rgba(90,64,48,.18)',
+  HERO:'#5A4030', DATA:'#7A5A46', DATA2:'#B89B86', FAINTDATA:'#D5C3B3',
+  CAT4:['#5A4030','#8D6B56','#BBA18E','#D8C8B8']
+};
+const {BG,TXT,MUT,LAB,FAINT,FLOOR,QUIET,GRID,HERO,DATA,DATA2,FAINTDATA,CAT4}=CUSTOM;
 const NS='http://www.w3.org/2000/svg';
 const el=(p,t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p.appendChild(n);return n};
 const txt=(p,a,s)=>{const n=el(p,'text',a);n.textContent=s;return n};
@@ -268,7 +275,7 @@ obsReveal('dayline',s=>{
   });
   // 標記 12/20–12/27 節日流量高峰區間底紋
   el(s,'rect',{x:x(21)-8,y:topY-6,width:x(28)-x(21)+16,height:base-topY+6,
-    fill:'rgba(51,78,172,.055)',class:'fade'});
+    fill:'rgba(141,107,86,.08)',class:'fade'});
   txt(s,{x:(x(21)+x(28))/2+10,y:topY+8,'font-size':7.5,'font-weight':700,fill:DATA,'text-anchor':'middle',
     'letter-spacing':'.06em',class:'fade'},'12/20–27 聖誕高峰：累積 767 訪客');
 
@@ -344,7 +351,7 @@ obsReveal('pairrungs',s=>{
   el(s,'line',{x1:26,y1:base+4,x2:376,y2:base+4,stroke:GRID,'stroke-width':.9,class:'fade'});
   txt(s,{x:200,y:293,'font-size':7.5,'font-weight':600,fill:FAINT,'text-anchor':'middle',
     'letter-spacing':'.08em',class:'fade',style:'animation-delay:1s'},
-    '左淡藍 = 上期（10/30–11/28） · 右深藍 = 本期（11/29–12/28） · 一檔 = HK$500');
+    '左淺棕 = 上期（10/30–11/28） · 右深棕 = 本期（11/29–12/28） · 一檔 = HK$500');
 });
 })();
 
@@ -378,7 +385,7 @@ obsReveal('donut',s=>{
     el(s,'line',{x1:gx,y1:gy,x2:lx,y2:ly,stroke:FAINT,'stroke-width':.8,
       'stroke-dasharray':'1 3',class:'fade',style:`animation-delay:${.55+si*.1}s`});
     const anchor=Math.cos(mid*D2R)>0.28?'start':Math.cos(mid*D2R)<-0.28?'end':'middle';
-    const lab=txt(s,{x:lx,y:ly+3,'font-size':8.5,'font-weight':800,fill:si===3?DATA:shade,'text-anchor':anchor,
+    const lab=txt(s,{x:lx,y:ly+3,'font-size':8.5,'font-weight':700,fill:si>=2?DATA:shade,'text-anchor':anchor,
       'letter-spacing':'.02em',style:`paint-order:stroke;stroke:${BG};stroke-width:3px;animation-delay:${.6+si*.1}s`,
       class:'fade'},`${name} ${v}%`);
     tip(lab,`${name}：${detail}（佔 ${v}%）`);
@@ -427,7 +434,7 @@ obsReveal('rows',s=>{
   });
   txt(s,{x:142,y:210,'font-size':7,'font-weight':600,fill:FAINT,'text-anchor':'middle',
     'letter-spacing':'.06em',class:'fade',style:'animation-delay:.9s'},
-    '一格 = HK$250 · 深藍 = 三大主力（佔 71.4%）');
+    '一格 = HK$250 · 深可可 = 三大主力（佔 71.4%）');
 });
 })();
 </script>
