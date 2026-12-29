@@ -2,34 +2,30 @@
 <html lang="zh-HK">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>evenif｜2027 年 1 月 Social Media 內容審批預覽</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>evenif｜2027 年 1 月 Instagram 內容預覽</title>
 <style>
   :root {
     --bg: #F5F1EB;
     --surface: #FDFBF8;
-    --surface-subtle: #EFE9E0;
+    --surface-subtle: #ECE6DD;
     --ink: #1F1B18;
     --ink-soft: #5C5249;
     --ink-muted: #84786D;
     --gold: #9A744B;
     --gold-light: #EFE6DA;
-    --border: rgba(31, 27, 24, 0.11);
-    --border-strong: rgba(31, 27, 24, 0.22);
+    --border: rgba(31, 27, 24, 0.10);
+    --border-strong: rgba(31, 27, 24, 0.20);
     --ok: #2D6A4F;
     --ok-bg: #E7F3EC;
     --rev: #9A4E22;
     --rev-bg: #FBF0E8;
-    --radius-lg: 18px;
-    --radius-md: 12px;
-    --radius-sm: 8px;
-    --shadow: 0 12px 36px rgba(31, 27, 24, 0.06);
     --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
     --font-sans: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Helvetica Neue", sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
   body {
     font-family: var(--font-sans);
@@ -38,6 +34,7 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -50,48 +47,48 @@
     outline-offset: 2px;
   }
 
-  /* Top Sticky Header */
+  /* ===== Mobile-First Compact Top Header ===== */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(245, 241, 235, 0.92);
+    background: rgba(245, 241, 235, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
-    max-width: 1240px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 14px 24px;
+    padding: 10px 14px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 10px;
   }
   .brand-lockup {
     display: flex;
     align-items: baseline;
-    gap: 12px;
+    gap: 8px;
+    min-width: 0;
   }
   .brand-wordmark {
     font-family: Didot, Baskerville, Georgia, serif;
-    font-size: 26px;
-    letter-spacing: 0.05em;
+    font-size: 22px;
+    letter-spacing: 0.04em;
     color: var(--ink);
     line-height: 1;
   }
   .brand-tag {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--ink-soft);
-    letter-spacing: 0.06em;
+    white-space: nowrap;
   }
-  .topbar-controls {
+  .topbar-right {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-shrink: 0;
   }
   .view-switch {
     display: inline-flex;
@@ -104,66 +101,38 @@
     border: 0;
     background: transparent;
     color: var(--ink-soft);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
-    padding: 7px 14px;
+    padding: 6px 11px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    transition: background 180ms ease, color 180ms ease;
+    gap: 5px;
+    min-height: 32px;
+    transition: background 160ms ease, color 160ms ease;
   }
   .view-btn.active {
     background: var(--surface);
     color: var(--ink);
-    box-shadow: 0 2px 8px rgba(31, 27, 24, 0.08);
+    box-shadow: 0 2px 6px rgba(31, 27, 24, 0.08);
   }
-  .progress-pill {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 7px 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  .desktop-only-actions {
+    display: none;
   }
-  .progress-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-  .progress-dot.done { background: var(--ok); }
-  .btn-primary {
-    border: 0;
-    background: var(--ink);
-    color: #FDFBF8;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 9px 16px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: background 180ms ease, transform 150ms ease;
-  }
-  .btn-primary:hover { background: #362F2A; }
 
-  /* Quick Date Nav Rail */
+  /* Date Chip Rail */
   .nav-rail {
     border-top: 1px solid var(--border);
-    background: rgba(253, 251, 248, 0.72);
+    background: rgba(253, 251, 248, 0.78);
   }
   .nav-rail-inner {
-    max-width: 1240px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 10px 24px;
+    padding: 8px 14px;
     display: flex;
-    gap: 8px;
+    gap: 7px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
   .nav-rail-inner::-webkit-scrollbar { display: none; }
@@ -174,16 +143,13 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 6px 13px;
+    padding: 6px 12px;
     font-size: 12.5px;
+    font-weight: 500;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
-  }
-  .nav-chip:hover {
-    border-color: var(--gold);
-    color: var(--ink);
+    gap: 6px;
+    min-height: 34px;
   }
   .nav-chip .st-dot {
     width: 7px;
@@ -191,140 +157,88 @@
     border-radius: 50%;
     background: #CFC6BB;
   }
-  .nav-chip[data-status="approved"] .st-dot { background: var(--ok); }
-  .nav-chip[data-status="revision"] .st-dot { background: var(--rev); }
   .nav-chip[data-status="approved"] {
-    border-color: rgba(45, 106, 79, 0.35);
     background: var(--ok-bg);
+    border-color: rgba(45, 106, 79, 0.35);
     color: var(--ok);
   }
+  .nav-chip[data-status="approved"] .st-dot { background: var(--ok); }
   .nav-chip[data-status="revision"] {
-    border-color: rgba(154, 78, 34, 0.35);
     background: var(--rev-bg);
+    border-color: rgba(154, 78, 34, 0.35);
     color: var(--rev);
   }
+  .nav-chip[data-status="revision"] .st-dot { background: var(--rev); }
 
-  /* Main Container */
+  /* ===== Main Content (Mobile-First) ===== */
   .wrap {
-    max-width: 1240px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 36px 24px 96px;
+    padding: 18px 0 28px;
   }
-
-  /* Editorial Hero Intro */
   .hero {
-    margin-bottom: 32px;
+    padding: 0 16px 18px;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 20px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--border);
-  }
-  .hero-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 8px;
+    flex-direction: column;
+    gap: 6px;
   }
   .hero h1 {
     font-family: var(--font-serif);
-    font-size: clamp(26px, 3vw, 34px);
+    font-size: 21px;
     font-weight: 600;
-    letter-spacing: 0.03em;
     color: var(--ink);
-    line-height: 1.3;
+    line-height: 1.35;
   }
   .hero-sub {
-    margin-top: 8px;
-    font-size: 14.5px;
+    font-size: 13.5px;
     color: var(--ink-soft);
-    max-width: 680px;
-  }
-  .hero-stats {
-    display: flex;
-    gap: 22px;
-  }
-  .stat {
-    text-align: right;
-  }
-  .stat-val {
-    font-family: var(--font-serif);
-    font-size: 24px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.1;
-  }
-  .stat-lbl {
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-top: 3px;
   }
 
-  /* IG Profile 3-Column Grid View */
-  .grid-section {
-    display: none;
-  }
-  .grid-section.active {
-    display: block;
-  }
+  /* ===== IG 3-Column Profile Grid (Mobile-First) ===== */
+  .grid-section { display: none; }
+  .grid-section.active { display: block; }
   .ig-profile-shell {
-    max-width: 820px;
-    margin: 0 auto;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 28px;
-    box-shadow: var(--shadow);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0 4px;
   }
   .ig-profile-head {
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding-bottom: 22px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid var(--border);
+    gap: 14px;
+    padding: 0 16px 14px;
   }
   .ig-avatar-lg {
-    width: 68px;
-    height: 68px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     background: #1F1B18;
     color: #EFE6DA;
     display: grid;
     place-items: center;
     font-family: Didot, Georgia, serif;
-    font-size: 20px;
-    letter-spacing: 0.04em;
+    font-size: 16px;
     flex-shrink: 0;
   }
   .ig-profile-meta h2 {
-    font-size: 18px;
+    font-size: 15.5px;
     font-weight: 600;
   }
   .ig-profile-meta p {
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    margin-top: 3px;
-  }
-  .ig-grid-note {
     font-size: 12.5px;
-    color: var(--ink-muted);
-    margin-bottom: 14px;
+    color: var(--ink-soft);
+    margin-top: 2px;
   }
   .ig-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: 2px;
   }
   .grid-tile {
     position: relative;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: 4px;
     background: #1A1715;
     border: 0;
     padding: 0;
@@ -336,16 +250,12 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 280ms ease;
-  }
-  .grid-tile:hover img {
-    transform: scale(1.03);
   }
   .grid-tile-top {
     position: absolute;
-    top: 8px;
-    left: 8px;
-    right: 8px;
+    top: 6px;
+    left: 6px;
+    right: 6px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -354,81 +264,73 @@
   }
   .grid-badge {
     font-family: var(--font-mono);
-    font-size: 11px;
-    background: rgba(16, 13, 11, 0.56);
+    font-size: 10.5px;
+    background: rgba(16, 13, 11, 0.58);
     color: #F6F1EC;
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
-    backdrop-filter: blur(4px);
   }
 
-  /* Full Post-by-Post List View */
-  .posts-section {
-    display: none;
-  }
+  /* ===== Post-by-Post Feed (Mobile-First Full-Bleed Cards) ===== */
+  .posts-section { display: none; }
   .posts-section.active {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 20px;
   }
-
   .post-card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    scroll-margin-top: 126px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 104px;
   }
   .post-card-head {
-    padding: 20px 28px;
-    border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    background: rgba(245, 241, 235, 0.45);
+    align-items: flex-start;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
   }
   .post-head-left {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
   }
   .post-num {
     font-family: Didot, Georgia, serif;
-    font-size: 24px;
+    font-size: 20px;
     color: var(--gold);
-    line-height: 1;
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .post-title-group {
+    min-width: 0;
   }
   .post-title-group h2 {
     font-family: var(--font-serif);
-    font-size: 19px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--ink);
+    line-height: 1.4;
   }
   .post-meta-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     margin-top: 4px;
-    font-size: 12.5px;
-    color: var(--ink-soft);
-  }
-  .meta-pill {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 2px 9px;
-    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ink-muted);
   }
   .status-badge {
-    font-size: 12.5px;
+    flex-shrink: 0;
+    font-size: 12px;
     font-weight: 600;
-    padding: 5px 12px;
+    padding: 4px 10px;
     border-radius: 999px;
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--bg);
     color: var(--ink-muted);
   }
   .status-badge.approved {
@@ -443,46 +345,36 @@
   }
 
   .post-body {
-    display: grid;
-    grid-template-columns: minmax(340px, 460px) 1fr;
-    gap: 32px;
-    padding: 28px;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
   }
-  .post-body > * {
-    min-width: 0;
-  }
+  .post-body > * { min-width: 0; }
 
-  /* Realistic Instagram 4:5 Phone Mockup */
+  /* Native Instagram 4:5 Scroll-Snap Carousel */
   .ig-mockup {
     background: #FFFFFF;
-    border: 1px solid rgba(31, 27, 24, 0.14);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 8px 24px rgba(31, 27, 24, 0.06);
   }
   .ig-mock-header {
-    padding: 12px 14px;
+    padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   }
   .ig-user {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
   }
   .ig-avatar {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: #1F1B18;
     color: #EFE6DA;
     display: grid;
     place-items: center;
     font-family: Didot, Georgia, serif;
-    font-size: 11px;
+    font-size: 10.5px;
   }
   .ig-handle {
     font-size: 13px;
@@ -495,14 +387,28 @@
     color: #737373;
   }
 
-  .ig-stage {
+  .ig-stage-wrap {
     position: relative;
-    aspect-ratio: 4 / 5;
     background: #14110F;
-    overflow: hidden;
-    user-select: none;
   }
-  .ig-slide-img {
+  .ig-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .ig-track::-webkit-scrollbar { display: none; }
+  .ig-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    position: relative;
+  }
+  .ig-slide img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -517,53 +423,38 @@
     color: #F6F1EC;
     font-size: 12px;
     font-weight: 500;
-    padding: 4px 10px;
+    padding: 3px 10px;
     border-radius: 999px;
     backdrop-filter: blur(4px);
     pointer-events: none;
+    z-index: 2;
   }
+  /* Arrows shown mainly for desktop/pointer; subtle on mobile */
   .nav-arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     border: 0;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.86);
     color: #1F1B18;
-    display: grid;
+    display: none;
     place-items: center;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    transition: background 150ms ease, opacity 150ms ease;
+    z-index: 2;
   }
-  .nav-arrow:hover { background: #FFFFFF; }
   .nav-arrow.prev { left: 10px; }
   .nav-arrow.next { right: 10px; }
-  .nav-arrow[hidden] { display: none; }
-
-  .zoom-hint {
-    position: absolute;
-    bottom: 12px;
-    right: 12px;
-    border: 0;
-    background: rgba(18, 15, 13, 0.72);
-    color: #F6F1EC;
-    font-size: 11.5px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    backdrop-filter: blur(4px);
-  }
-  .zoom-hint:hover { background: rgba(18, 15, 13, 0.9); }
+  .nav-arrow[hidden] { display: none !important; }
 
   .ig-actions {
     padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    border-bottom: 1px solid var(--border);
   }
   .ig-action-left {
     display: flex;
@@ -583,6 +474,7 @@
     background: #D6CFC7;
     border: 0;
     padding: 0;
+    transition: width 160ms ease, background 160ms ease;
   }
   .ig-dot.active {
     background: var(--gold);
@@ -590,78 +482,54 @@
     border-radius: 999px;
   }
 
-  /* Thumbnail Filmstrip */
+  /* Filmstrip Thumbnails */
   .filmstrip {
-    margin-top: 12px;
     display: flex;
-    gap: 8px;
+    gap: 6px;
+    padding: 10px 14px 4px;
     overflow-x: auto;
-    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
+  .filmstrip::-webkit-scrollbar { display: none; }
   .thumb-btn {
-    flex: 0 0 74px;
+    flex: 0 0 58px;
     border: 2px solid transparent;
-    border-radius: 8px;
+    border-radius: 6px;
     padding: 0;
     overflow: hidden;
     background: #1A1715;
-    position: relative;
-    transition: border-color 160ms ease, opacity 160ms ease;
-    opacity: 0.72;
+    opacity: 0.65;
+    transition: border-color 150ms ease, opacity 150ms ease;
   }
   .thumb-btn.active {
     border-color: var(--gold);
     opacity: 1;
   }
-  .thumb-btn:hover { opacity: 1; }
   .thumb-btn img {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     display: block;
   }
-  .thumb-cap {
-    margin-top: 8px;
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
 
-  /* Right Column: Copy + Approval */
+  /* Caption + Approval Panel */
   .copy-panel {
+    padding: 14px 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
   }
-  .copy-tabs-bar {
+  .copy-bar {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 12px;
   }
-  .copy-tabs {
-    display: inline-flex;
-    gap: 6px;
-  }
-  .copy-tab {
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--ink-soft);
+  .copy-heading {
     font-size: 13px;
-    font-weight: 500;
-    padding: 7px 14px;
-    border-radius: 999px;
-    transition: all 150ms ease;
-  }
-  .copy-tab.active {
-    background: var(--ink);
-    color: #FDFBF8;
-    border-color: var(--ink);
+    font-weight: 600;
+    color: var(--ink-soft);
   }
   .btn-copy {
     border: 1px solid var(--border-strong);
@@ -669,117 +537,143 @@
     color: var(--ink);
     font-size: 12.5px;
     font-weight: 500;
-    padding: 7px 13px;
+    padding: 6px 12px;
     border-radius: 999px;
+    min-height: 34px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: background 150ms ease, border-color 150ms ease;
-  }
-  .btn-copy:hover {
-    background: var(--gold-light);
-    border-color: var(--gold);
   }
   .btn-copy.copied {
     background: var(--ok-bg);
     color: var(--ok);
     border-color: rgba(45, 106, 79, 0.35);
   }
-
   .caption-box {
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 20px 22px;
+    border-radius: 12px;
+    padding: 14px 15px;
     font-size: 14.5px;
-    line-height: 1.78;
+    line-height: 1.75;
     color: var(--ink);
     white-space: pre-wrap;
     word-break: break-word;
-    max-height: 460px;
-    overflow-y: auto;
   }
 
-  /* Approval Box */
+  /* Thumb-Friendly Approval Controls */
   .approval-box {
     background: #FBF8F3;
-    border: 1px solid rgba(154, 116, 75, 0.25);
-    border-radius: var(--radius-md);
-    padding: 18px 20px;
-  }
-  .approval-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    border: 1px solid rgba(154, 116, 75, 0.24);
+    border-radius: 12px;
+    padding: 12px;
   }
   .approval-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
   }
   .btn-approve, .btn-revision {
-    flex: 1 1 150px;
-    min-height: 42px;
-    border-radius: var(--radius-sm);
-    font-size: 13.5px;
-    font-weight: 500;
+    min-height: 46px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 6px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--ink);
     transition: all 150ms ease;
   }
-  .btn-approve:hover { border-color: var(--ok); color: var(--ok); }
   .btn-approve.selected {
     background: var(--ok);
     border-color: var(--ok);
     color: #FFFFFF;
   }
-  .btn-revision:hover { border-color: var(--rev); color: var(--rev); }
   .btn-revision.selected {
     background: var(--rev);
     border-color: var(--rev);
     color: #FFFFFF;
   }
+  /* 16px prevents iOS Safari auto-zoom on focus */
   .note-input {
     width: 100%;
-    min-height: 68px;
+    min-height: 58px;
     resize: vertical;
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
+    border-radius: 10px;
     padding: 10px 12px;
-    font-size: 13.5px;
+    font-size: 16px;
     color: var(--ink);
     background: var(--surface);
     line-height: 1.5;
   }
-  .note-input::placeholder { color: var(--ink-muted); }
+  .note-input::placeholder { color: var(--ink-muted); font-size: 14px; }
 
-  /* Lightbox Modal */
+  /* ===== Mobile Fixed Bottom Bar ===== */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: rgba(253, 251, 248, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .progress-pill {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .progress-dot.done { background: var(--ok); }
+  .btn-primary {
+    border: 0;
+    background: var(--ink);
+    color: #FDFBF8;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 11px 18px;
+    min-height: 44px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* Lightbox */
   .lightbox {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(15, 13, 11, 0.92);
-    backdrop-filter: blur(8px);
+    background: rgba(15, 13, 11, 0.94);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 16px;
   }
   .lightbox.open { display: flex; }
   .lightbox-inner {
-    position: relative;
-    max-width: min(92vw, 720px);
-    max-height: 92vh;
+    width: 100%;
+    max-width: 680px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -787,9 +681,8 @@
   }
   .lightbox-img {
     max-height: 82vh;
-    max-width: 90vw;
-    border-radius: 10px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    max-width: 100%;
+    border-radius: 8px;
   }
   .lightbox-bar {
     width: 100%;
@@ -800,71 +693,128 @@
     font-size: 13px;
   }
   .lightbox-close {
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
     color: #FFF;
     border-radius: 999px;
-    padding: 6px 14px;
+    padding: 8px 16px;
+    min-height: 40px;
     font-size: 13px;
   }
-  .lightbox-close:hover { background: rgba(255, 255, 255, 0.22); }
 
-  /* Toast */
   .toast {
     position: fixed;
-    bottom: 24px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
     left: 50%;
-    transform: translateX(-50%) translateY(16px);
+    transform: translateX(-50%) translateY(12px);
     background: #1F1B18;
     color: #FDFBF8;
-    padding: 11px 20px;
+    padding: 10px 18px;
     border-radius: 999px;
-    font-size: 13.5px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    font-size: 13px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 200ms ease, transform 200ms ease;
+    transition: opacity 180ms ease, transform 180ms ease;
     z-index: 120;
+    white-space: nowrap;
   }
   .toast.show {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
 
-  /* Footer */
   .page-footer {
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
+    padding: 28px 16px 8px;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--ink-muted);
   }
 
-  @media (max-width: 920px) {
+  /* ===== Desktop Enhancement (>= 900px) ===== */
+  @media (min-width: 900px) {
+    body { padding-bottom: 56px; }
+    .topbar-inner { padding: 14px 24px; }
+    .brand-wordmark { font-size: 26px; }
+    .nav-rail-inner { padding: 10px 24px; }
+    .desktop-only-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .desktop-only-actions .progress-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .desktop-only-actions .btn-primary {
+      padding: 9px 16px;
+      min-height: 38px;
+      font-size: 13px;
+    }
+    .bottom-bar { display: none; }
+    .toast { bottom: 26px; }
+
+    .wrap { padding: 32px 24px 64px; }
+    .hero {
+      padding: 0 0 22px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .hero h1 { font-size: 30px; }
+    .hero-sub { font-size: 14.5px; }
+
+    .ig-profile-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(31, 27, 24, 0.06);
+    }
+    .ig-profile-head { padding: 0 0 18px; }
+    .ig-grid { gap: 8px; }
+    .grid-tile { border-radius: 6px; }
+
+    .posts-section.active { gap: 36px; }
+    .post-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(31, 27, 24, 0.06);
+      overflow: hidden;
+      scroll-margin-top: 120px;
+    }
+    .post-card-head { padding: 18px 26px; background: rgba(245, 241, 235, 0.42); }
+    .post-num { font-size: 24px; }
+    .post-title-group h2 { font-size: 19px; }
     .post-body {
-      grid-template-columns: 1fr;
-      padding: 20px;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 28px;
+      padding: 24px 26px;
+      align-items: start;
     }
     .ig-mockup {
-      max-width: 440px;
-      margin: 0 auto;
-      width: 100%;
+      border: 1px solid rgba(31, 27, 24, 0.14);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(31, 27, 24, 0.06);
     }
-    .hero-stats { width: 100%; justify-content: flex-start; }
-    .stat { text-align: left; }
-  }
-  @media (max-width: 600px) {
-    .topbar-inner, .nav-rail-inner, .wrap { padding-left: 14px; padding-right: 14px; }
-    .topbar-inner { padding-top: 10px; padding-bottom: 10px; gap: 8px; }
-    .hero h1 { font-size: 22px; }
-    .post-card-head { padding: 16px; }
-    .post-body { padding: 16px; gap: 20px; }
-    .ig-profile-shell { padding: 16px; }
-    .ig-grid { gap: 4px; }
+    .ig-actions { border-bottom: 0; }
+    .nav-arrow { display: grid; }
+    .filmstrip { padding: 12px 0 0; }
+    .thumb-btn { flex: 0 0 70px; border-radius: 8px; }
+    .copy-panel { padding: 0; }
+    .caption-box { max-height: 440px; overflow-y: auto; padding: 18px 20px; }
+    .note-input { font-size: 14px; }
+    .page-footer { padding: 36px 0 0; margin-top: 40px; border-top: 1px solid var(--border); }
   }
 </style>
 </head>
@@ -876,28 +826,21 @@
       <span class="brand-wordmark">evenif</span>
       <span class="brand-tag">2027 年 1 月</span>
     </div>
-    <div class="topbar-controls">
+    <div class="topbar-right">
       <div class="view-switch" role="tablist" aria-label="預覽模式">
-        <button type="button" class="view-btn active" id="btn-view-list" role="tab" aria-selected="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>
-          逐篇預覽
-        </button>
-        <button type="button" class="view-btn" id="btn-view-grid" role="tab" aria-selected="false">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          版面總覽
-        </button>
+        <button type="button" class="view-btn active" id="btn-view-list" role="tab" aria-selected="true">逐篇</button>
+        <button type="button" class="view-btn" id="btn-view-grid" role="tab" aria-selected="false">版面</button>
       </div>
-      <div class="progress-pill" aria-live="polite">
-        <span class="progress-dot" id="progress-dot"></span>
-        <span id="progress-text">已核准 0 / 8</span>
+      <div class="desktop-only-actions">
+        <div class="progress-pill" aria-live="polite">
+          <span class="progress-dot" data-role="progress-dot"></span>
+          <span data-role="progress-text">已核准 0 / 8</span>
+        </div>
+        <button type="button" class="btn-primary" data-role="export-btn">匯出審批</button>
       </div>
-      <button type="button" class="btn-primary" id="btn-export">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
-        匯出審批
-      </button>
     </div>
   </div>
-  <nav class="nav-rail" aria-label="貼文日期導覽">
+  <nav class="nav-rail" aria-label="日期導覽">
     <div class="nav-rail-inner" id="nav-rail"></div>
   </nav>
 </header>
@@ -905,23 +848,13 @@
 <main class="wrap">
   <section class="hero">
     <div>
-      <h1>2027 年 1 月 Social Media 內容預覽</h1>
-      <p class="hero-sub">01/04 – 01/28 · 點擊圖片可放大檢視，審閱後按右上角一鍵匯出回覆。</p>
-    </div>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-val">8 篇</div>
-        <div class="stat-lbl">IG · Threads</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">25 張</div>
-        <div class="stat-lbl">4:5 視覺</div>
-      </div>
+      <h1>2027 年 1 月 Instagram 內容預覽</h1>
+      <p class="hero-sub">01/04 – 01/28 · 共 8 篇（25 張 4:5 成片），左右滑動切換輪播，點擊圖片可放大。</p>
     </div>
   </section>
 
-  <!-- View 1: IG 3-Column Grid Overview -->
-  <section class="grid-section" id="section-grid" aria-label="Instagram 版面預覽">
+  <!-- 3-Column IG Profile Grid -->
+  <section class="grid-section" id="section-grid" aria-label="Instagram 版面總覽">
     <div class="ig-profile-shell">
       <div class="ig-profile-head">
         <div class="ig-avatar-lg">evenif</div>
@@ -930,13 +863,12 @@
           <p>Even if, stay intentional － The Art of Living</p>
         </div>
       </div>
-      <div class="ig-grid-note">點擊任一封面查看該篇內容</div>
       <div class="ig-grid" id="ig-grid"></div>
     </div>
   </section>
 
-  <!-- View 2: Post-by-Post Interactive Approval -->
-  <section class="posts-section active" id="section-posts" aria-label="逐篇內容與審批"></section>
+  <!-- Post-by-Post Feed -->
+  <section class="posts-section active" id="section-posts" aria-label="逐篇預覽與審批"></section>
 
   <footer class="page-footer">
     <span>evenif · 2027 年 1 月</span>
@@ -944,36 +876,39 @@
   </footer>
 </main>
 
-<!-- Full-Screen Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視成片">
+<!-- Mobile Sticky Bottom Approval Bar -->
+<div class="bottom-bar" aria-label="審批進度與匯出">
+  <div class="progress-pill" aria-live="polite">
+    <span class="progress-dot" data-role="progress-dot"></span>
+    <span data-role="progress-text">已核准 0 / 8</span>
+  </div>
+  <button type="button" class="btn-primary" data-role="export-btn">匯出審批</button>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視">
   <div class="lightbox-inner">
     <img class="lightbox-img" id="lightbox-img" src="" alt="" />
     <div class="lightbox-bar">
       <span id="lightbox-caption"></span>
-      <button type="button" class="lightbox-close" id="lightbox-close">關閉（Esc）</button>
+      <button type="button" class="lightbox-close" id="lightbox-close">關閉</button>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="application/json" id="review-data">{"brand": "evenif", "handle": "@even.if_official", "period": "2027 年 1 月（01/04 – 01/28）", "totalPosts": 8, "totalSlides": 25, "posts": [{"id": "post-1", "num": "01", "date": "2027/01/04（一）", "shortDate": "01/04", "time": "19:30–20:30 HKT", "title": "一月養氣｜給新一年透亮而穩定的開始", "product": "ASTALIFT 10000 毫克純骨膠原美肌飲", "format": "輪播 4 頁", "track": "美學儀式帖", "campaign": "Meta 新素材 #1", "slides": [{"label": "封面｜開年養氣", "filename": "final_slide1_1080x1350.png", "src": "assets/p01_s01.jpg"}, {"label": "日常節奏｜30 秒開瓶即飲", "filename": "final_slide2_1080x1350.png", "src": "assets/p01_s02.jpg"}, {"label": "核心規格｜10,000mg 胜肽", "filename": "final_slide3_1080x1350.png", "src": "assets/p01_s03.jpg"}, {"label": "睡前儀式｜翌晨明亮氣色", "filename": "final_slide4_1080x1350.png", "src": "assets/p01_s04.jpg"}], "igCaption": "【一月養氣｜給新一年透亮而穩定的開始】\n\n季節流轉，狀態會變，\n照顧自己的方式，也可以隨之調整。\n\n踏入一月第一個工作週，\n給自己一點時間，把節奏慢慢收回來。\n不需要繁複的層層疊加，只需要每晚睡前三十秒的小習慣，讓肌膚與精神一同回到清朗明亮的狀態。\n\n▎ASTALIFT｜10000毫克純骨膠原美肌飲（30ml × 10 支｜HK$270）\n\n十二月陪伴最多客人走過歲末的日常選物。\n源自日本富士膠片科研，將高純度滋養濃縮進輕巧小瓶，開瓶即可享用：\n\n・高純度支撐｜每支蘊含 10,000mg 日本低分子純骨膠原胜肽，配搭鳥氨酸與 250mg 維他命 C，由內協助膠原合成與提亮\n・清新輕盈口感｜100% 濾除魚腥味的桃子乳酪風味，每支僅 46 卡路里、零脂肪，無添加防腐劑、人工色素與激素\n・睡前黃金時刻｜建議每晚睡前搖勻飲用 1 支（初期加強每日 1 支，穩定保養可兩日 1 支），冰鎮後口感更清甜順口\n\n先安頓內在，再迎接新一年每一場見面。\n十二月已開始飲用第一盒的妳，也正好趁這星期替一月補齊兩至三盒份量，讓好狀態平穩接續。\n\n立即探索 ASTALIFT 純骨膠原美肌飲 👉🏻 Link in bio\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。", "threadsCaption": "一月第一個星期一，決定把新一年的保養收歸簡單。\n\n每晚睡前從雪櫃拿出一支冰透的 ASTALIFT 10000mg 純骨膠原美肌飲，清新桃子乳酪味、每支 46 卡路里，三十秒就完成當日的內在滋養。不需要複雜程序，只要每天穩定做到，隔天早上照鏡子時，那份自然透亮的好氣色會讓人心情特別輕盈。"}, {"id": "post-2", "num": "02", "date": "2027/01/07（四）", "shortDate": "01/07", "time": "19:30–20:30 HKT", "title": "冬夜放鬆儀式｜讓肌膚、身體與雙眼一同好好休息", "product": "Yanlili 01 面膜 × 66 曠鎂乳（加配紅豆眼枕）", "format": "單圖 1 張", "track": "實用情境教學帖", "campaign": "晚間儀式＋加配轉換", "slides": [{"label": "單圖｜冬夜放鬆三步曲", "filename": "final_single_1080x1350.png", "src": "assets/p02_s01.jpg"}], "igCaption": "【冬夜放鬆儀式｜讓肌膚、身體與雙眼，一同好好休息】\n\n忙碌充實了一整天，\n讓沐浴後的二十分鐘，成為慢下來、徹底照顧自己的片刻。\n\n從臉部水潤、肩頸木香，到最後五分鐘的眼周暖意，\n三個溫柔銜接的步驟，讓整個人在冬夜裡安穩沉靜下來，翌晨醒來倍感清爽。\n\n🤍 冬夜舒緩 3 步曲：\n\n▎Step 1｜臉部即時補水・Yanlili 妍理理 01 依蘭人參抗倦容面膜\n以漢方草本「補氣」概念為靈感，專注角質層即時保濕。潔面後敷上約 15 分鐘，讓柔和淡雅的依蘭氣息伴隨水潤滲透，替肌膚回復飽滿柔嫩。\n\n▎Step 2｜身體溫潤舒展・Yanlili 妍理理 66 曠鎂木香舒活乳\n沐浴後取適量輕柔塗抹於肩頸與四肢，沉穩靜謐的木質香氣緩緩散開，溫柔安撫白天的緊繃節奏，讓身體慢慢進入休息狀態。\n\n▎Step 3｜睡前五分鐘暖敷加配・北麓草水 季節限定紅豆眼枕\n結帳時順手多加一份睡前溫熱：將飽滿小豆結合北海道椴松木屑與薰衣草，輕搖後以微波爐 500W 加熱 20 秒，以棉布巾包裹確認溫度舒適，除下隱形眼鏡後閉眼敷約 5 分鐘（用後置通風處、每次間隔至少 6 小時，每個開封後約 5 日更換）。\n\n卸下整天的忙碌，讓肌膚與自己，一同好好休息。\n\n立即探索冬夜舒緩選物 👉🏻 Link in bio\n你平時睡前最鍾意點樣放鬆？「1️⃣ 敷保濕面膜」、「2️⃣ 搽木香身體乳」、「3️⃣ 順手加個紅豆眼枕暖敷五分鐘」？留言話我知 👇\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。", "threadsCaption": "最近把冬天的睡前二十分鐘整理成固定三步：先敷一片 Yanlili 依蘭人參面膜替臉部補水，沐浴後搽上木質香氣的曠鎂舒活乳，最後再把北麓草水紅豆眼枕叮 20 秒輕放於眼上五分鐘。\n\n北海道椴松木屑與薰衣草的暖氣慢慢散開，整個人由臉部到肩頸都自然放鬆下來，入睡變得特別安穩舒服。"}, {"id": "post-3", "num": "03", "date": "2027/01/11（一）", "shortDate": "01/11", "time": "19:30–20:30 HKT", "title": "日常保養｜為何越簡單，越容易看見改變？", "product": "elaceite 潤澤平衡 28 日組（1 / 3 / 6 個月）", "format": "輪播 4 頁", "track": "實用選擇拆解帖", "campaign": "Meta 28 日組擴量", "slides": [{"label": "封面｜四種日常滋養", "filename": "final_slide1_1080x1350.png", "src": "assets/p03_s01.jpg"}, {"label": "四顆分工｜每包 4 顆詳解", "filename": "final_slide2_1080x1350.png", "src": "assets/p03_s02.jpg"}, {"label": "三種情況｜1/3/6 個月對照", "filename": "final_slide3_1080x1350.png", "src": "assets/p03_s03.jpg"}, {"label": "安心相伴｜成分與過敏原提醒", "filename": "final_slide4_1080x1350.png", "src": "assets/p03_s04.jpg"}], "igCaption": "【日常保養｜為何越簡單，越容易看見改變？】\n\n懂得回應身體當下的需要，才是長久養護的起點。\n當日常補給足夠輕盈順手，照顧自己便會自然融入每一天的出發之前。\n\n▎elaceite｜全方位內在補給・潤澤平衡 28 日組\n\n來自台灣醫學級品牌 elaceite，把皇牌四款日常補健品（蔓越莓肌能調理膠囊、高純度膠原精萃鈣、葡萄果肌能亮采膠囊、鈣鎂基礎平衡膠囊）收進一只輕巧的獨立三角包。品名為 28 日組，實際每盒 30 包、每包 4 顆，隨手放進手袋，飯後配水即可完成。\n\n✨ 情況 1｜想先體驗獨立小包的輕盈節奏\n➔ 選擇「1 個月組｜HK$598」，從容感受每日四顆的周全滋養\n\n🌿 情況 2｜想穩定陪伴冬末至初春換季期\n➔ 選擇最多熟客回購的「3 個月組｜HK$1,500（節省 HK$294）」，讓好狀態平穩延續\n\n🤍 情況 3｜已把每日一包養成自然習慣\n➔ 選擇「6 個月組｜HK$2,880（約八折）」或「12 個月組｜HK$5,500（約七七折）」，一次備齊長遠滋養，讓整個上半年持續在線\n\n（安心提醒：組合內高純度膠原精萃鈣含魚類來源成分，對魚類過敏者請先留意；如同時服用其他綜合維他命或藥物，建議先核對成分標籤或向醫護人員查詢。）\n\n立即探索 28 日組份量方案 👉🏻 Link in bio\n你平常食補健品最鍾意邊種設計？「1️⃣ 獨立小包隨身帶」、「2️⃣ 放喺屋企慢慢食」？留言話我知 👇\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。", "threadsCaption": "最近越來越相信，真正能帶來改變的保養，往往是最簡單的那一種。\n\n把四款日常補健品收進一只獨立三角包，出門前隨手放進手袋，午飯後配水喝完就完成當日功課。省去瓶瓶罐罐的繁瑣，整個月自然而然一天都沒漏，身體和氣色的穩定感特別踏實。"}, {"id": "post-4", "num": "04", "date": "2027/01/14（四）", "shortDate": "01/14", "time": "19:30–20:30 HKT", "title": "2027 農曆新年｜從冬日細心養護，到新一年體面相聚", "product": "6 款日台德賀年選物（3 類送禮對象分頁）", "format": "輪播 5 頁", "track": "分眾送禮主帖", "campaign": "1 月核心廣告主帖", "slides": [{"label": "封面｜農曆新年選物禮遇", "filename": "final_slide1_1080x1350.png", "src": "assets/p04_s01.jpg"}, {"label": "對象 1｜團年飯與主人家餐桌", "filename": "final_slide2_1080x1350.png", "src": "assets/p04_s02.jpg"}, {"label": "對象 2｜重視保養的媽媽與長輩", "filename": "final_slide3_1080x1350.png", "src": "assets/p04_s03.jpg"}, {"label": "對象 3｜同齡閨蜜與新手媽媽", "filename": "final_slide4_1080x1350.png", "src": "assets/p04_s04.jpg"}, {"label": "結尾禮遇｜滿額折扣與紅豆眼枕", "filename": "final_slide5_1080x1350.png", "src": "assets/p04_s05.jpg"}], "igCaption": "【2027 農曆新年｜從冬日細心養護，到新一年體面相聚】\n\n送禮最動人的地方，\n在於對方打開的那一刻，便能感受到這份心意會真實陪伴在往後的日常裡。\n\n距離二月六日年初一還有三個星期。\n往左滑動，按過年最常相聚的三類對象，替妳預先挑出體面又實用的日台德賀年選物：\n\n▎🎁 Slide 2｜帶去團年飯與主人家餐桌\n・elaceite 24:01 無醇白葡萄氣泡酒（HK$368）｜德國百年酒廠單一品種 Riesling 低溫脫醇，0.0% 酒精保留清脆果香與細密氣泡，讓席間每位親友都能自在舉杯\n\n▎🎁 Slide 3｜送給重視日常保養的媽媽與長輩\n・ASTALIFT 10000毫克純骨膠原美肌飲（HK$270）｜每支含 10,000mg 日本純骨膠原胜肽與桃子乳酪清新風味，讓長輩每晚只需三十秒，輕鬆維持明亮好氣色\n・elaceite 潤澤平衡 28 日組（HK$598 起）｜台灣醫學級品牌獨立三角包，一盒收齊皇牌四款日常補健品，體面大方且便於攜帶（含魚類來源成分，送禮前可先留意收禮人飲食習慣）\n\n▎🎁 Slide 4｜送給同齡閨蜜與新手媽媽好友\n・soel LIVING-OIL SERUM｜日本 Cosme Kitchen 精華油部門 No.1，高純度冷壓芝麻籽油由妝前護到髮尾，給肌膚潤而不膩的滋養\n・Yanlili 01 依蘭人參抗倦容面膜｜聚會後敷上十五分鐘，以柔和依蘭香氣與角質層保濕，重現飽滿水潤感\n・亦可為她順手多搭一份北麓草水紅豆眼枕，讓假期夜晚多五分鐘溫熱暖敷\n\n為摯愛挑選一份貼心好禮，也記得好好犒賞過去一年努力的自己。\n\n立即探索 2027 賀年選物專區 👉🏻 Link in bio\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），自留或作小禮物加配皆宜。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。", "threadsCaption": "今年提早三個星期整理拜年送禮清單，按三個對象分開挑特別省心：\n\n去團年飯帶一瓶 0.0% 酒精德國氣泡酒、送媽媽睡前即飲的 ASTALIFT 純骨膠原美肌飲或獨立包 28 日組、送好朋友一瓶 soel 精華油加人參面膜，結帳時再順手搭一兩個北麓草水紅豆眼枕作小小心意。每份禮物都能在過完年後繼續陪伴對方，送禮的人也特別歡喜。"}, {"id": "post-5", "num": "05", "date": "2027/01/18（一）", "shortDate": "01/18", "time": "19:30–20:30 HKT", "title": "團年舉杯｜0.0% 酒精，同樣透亮的歡聚微光", "product": "elaceite 24:01 無醇白葡萄氣泡酒（750ml）", "format": "單圖 1 張", "track": "美學儀式帖", "campaign": "Meta + Threads 雙測試", "slides": [{"label": "單圖｜團年歡聚雙瓶舉杯", "filename": "final_single_1080x1350.png", "src": "assets/p05_s01.jpg"}], "igCaption": "【團年舉杯｜0.0% 酒精，同樣透亮的歡聚微光】\n\n團年飯與開年飯最珍貴的片刻，\n莫過於最後一道菜上桌時，滿座家人一同舉杯，讓清脆的碰杯聲為新一年揭開序幕。\n\n當餐桌上備好一瓶冰涼透亮的 24:01，\n無論是準備駕車送長輩回家的家人、正值孕哺期的親友，還是平時習慣清淡飲食的長輩，都能端起同一抹輕盈氣泡，自在同慶。\n\n▎elaceite｜24:01 無醇白葡萄氣泡酒（750ml｜HK$368）\n\n與德國百年酒廠共同策劃，嚴選單一品種 Riesling 釀造，再經真空低溫脫醇工藝溫和去除酒精，做到 0.0% 酒精卻完整保留葡萄酒的立體層次：\n\n・清冽果香｜入口嚐到清脆青蘋果與熟甜白桃氣息，尾韻帶著一抹淡雅白花香，清爽宜人\n・冰鎮品飲｜建議冷藏至 6–8°C 享用，配搭豐盛盆菜、臘味與各式賀年菜式，細密氣泡俐落帶出鮮香、收斂油潤\n・新年雙瓶安排｜一瓶留給自家團年餐桌，一瓶初二初三帶去親友家拜年，讓每一場相聚都優雅盡興\n\n清醒與歡聚，本就相得益彰。\n這個農曆新年，為餐桌留兩瓶 24:01，把輕盈透亮的微光留給每一位摯愛。\n\n🎁 單瓶 HK$368｜同步備齊兩瓶，一瓶自家團年、一瓶體面赴約\n立即選購 👉🏻 Link in bio\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。", "threadsCaption": "去年聖誕聚會開了一支 24:01 無醇白葡萄氣泡酒，今年過年直接備了兩瓶。\n\n德國百年酒廠單一品種 Riesling 低溫脫醇做到 0.0% 酒精，冰鎮到 6–8°C 倒出來，清脆的青蘋果與白桃香氣配上細密氣泡，佐盆菜和賀年菜特別清爽開胃。最開心的是席間長輩、孕期親友和負責開車的家人，全部都能端起同一隻香檳杯一起碰響。\n\n一瓶留給自家團年飯，一瓶帶去拜年，體面又貼心。"}, {"id": "post-6", "num": "06", "date": "2027/01/21（四）", "shortDate": "01/21", "time": "19:30–20:30 HKT", "title": "從護膚到養髮｜洗護之外，給髮絲由內而外的豐盈力量", "product": "elaceite 豐髮膠囊 × 北麓草水檜木油 × 雙效組合", "format": "輪播 4 頁", "track": "實用拆解教學帖", "campaign": "既有客交叉銷售", "slides": [{"label": "封面｜外在潔淨 × 內在滋養", "filename": "final_slide1_1080x1350.png", "src": "assets/p06_s01.jpg"}, {"label": "養護觀念｜頭皮調理與結構補給", "filename": "final_slide2_1080x1350.png", "src": "assets/p06_s02.jpg"}, {"label": "核心成分｜三組純素營養", "filename": "final_slide3_1080x1350.png", "src": "assets/p06_s03.jpg"}, {"label": "配搭方案｜官網組合與 28 日組", "filename": "final_slide4_1080x1350.png", "src": "assets/p06_s04.jpg"}], "igCaption": "【從護膚到養髮｜洗護之外，給髮絲由內而外的豐盈力量】\n\n為甚麼同樣用心吹整，有些人的髮絲總是自帶柔亮與輕盈感？\n如同養肌需要內外並重，外在洗護與頭皮調理維持潔淨清爽，而髮絲長遠的強韌與光澤，同樣源於日復一日的內在營養滋養。\n\n▎elaceite｜豐盈髮況胺基酸豐盈亮澤膠囊（60 顆｜HK$560）\n\n來自台灣醫學級品牌 elaceite，將配方聚焦於髮絲日常所需的基礎結構營養：\n\n🌿 瑞士豌豆萃取｜純淨植萃來源，適合作為溫和的日常養護\n🤍 半胱氨酸｜回應髮絲結構日常所需的胺基酸補給\n✨ 維他命 B、C、D、E｜均衡補足忙碌日常容易忽略的基礎微量營養\n\n💡 想令日常豐盈與光澤效果更理想，官網已備好兩組人氣配搭，亦可與 28 日組同日補充：\n・外養 × 內補｜「豐盈補給與頭皮重整組合」（膠囊 60 顆 ＋ 北麓草水檜木頭皮護理精華油 60ml｜HK$720，原價 HK$800）\n・鈣質 × 豐髮｜「亮澤膠原雙效組合」（高純度膠原精萃鈣 90 粒 ＋ 豐盈膠囊 60 顆｜HK$950，原價 HK$1,140）\n・既有熟客配搭｜若妳平常已服用「潤澤平衡 28 日組（HK$598）」，利用其中的鈣質配合另購豐髮膠囊，讓頭髮生長與日常豐盈保養更相輔相乘\n\n（安心提醒：同日配搭請按各產品每日建議份量服用，並留意鈣與維他命 C、D、E 等重疊營養素的每日總攝取量。膠原精萃鈣及 28 日組含魚類來源成分，對魚類過敏者請先留意；如正同時服用其他綜合維他命或藥物，建議先核對成分標籤或向醫護人員查詢。）\n\n立即探索豐盈養髮系列 👉🏻 Link in bio\n過年前你準備點樣整理頭髮？「1️⃣ 剪染換新造型」、「2️⃣ 頭皮護理加護髮油」、「3️⃣ 外養加內服雙管齊下」？留言話我知 👇\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。", "threadsCaption": "以前總覺得把洗護做好就足夠，後來發現養髮其實和養肌一樣，外在照顧頭皮、內在補足營養，狀態才會由內而外透出來。\n\n趁著過年前預約換新髮型，用北麓草水檜木頭皮油加上 elaceite 豐髮膠囊內外配搭，或者連同日常 28 日組的鈣質一起補充。吹乾頭髮那刻的自然光澤與蓬鬆感，就是最好的回饋。"}, {"id": "post-7", "num": "07", "date": "2027/01/25（一）", "shortDate": "01/25", "time": "19:30–20:30 HKT", "title": "迎新倒數｜以透亮好狀態，迎接久違的相聚", "product": "ASTALIFT 膠原飲（節前補貨與母女分享）", "format": "輪播 3 頁", "track": "品牌態度 × 續購帖", "campaign": "Meta 新素材 #2", "slides": [{"label": "封面｜距離年初一十二天", "filename": "final_slide1_1080x1350.png", "src": "assets/p07_s01.jpg"}, {"label": "睡前三步｜輕盈黃金週期", "filename": "final_slide2_1080x1350.png", "src": "assets/p07_s02.jpg"}, {"label": "節前補貨｜自留與分享媽媽", "filename": "final_slide3_1080x1350.png", "src": "assets/p07_s03.jpg"}], "igCaption": "【迎新倒數｜以透亮好狀態，迎接久違的相聚】\n\n距離二月六日年初一，還有十二天。\n\n歲末的日程總是既充實又熱鬧，\n工作收尾、團年聚餐、置辦年貨，在接連不斷的相聚之間，更值得每晚睡前為自己保留三十秒安靜滋養的片刻。\n\n▎ASTALIFT｜10000毫克純骨膠原美肌飲（30ml × 10 支｜HK$270）\n\n十二月開始養成習慣的妳，手邊那一盒正好進入最後幾支。\n趁著這星期現貨於 2–3 個工作天內順暢發貨，替自己補齊兩至三盒庫存，也順道多留一盒與媽媽分享，讓兩母女一同以明亮飽滿的好氣色迎接初一：\n\n・夜間黃金補給｜建議每日睡前飲用 1 支，配合夜間修復節奏補充 10,000mg 日本純骨膠原胜肽、鳥氨酸與 250mg 維他命 C\n・清甜輕盈風味｜清新桃子乳酪口感、46 卡路里、零脂肪，每天睡前都期待這一口\n・靈活配搭禮遇｜單盒 HK$270，自留補貨或加購給媽媽皆可同步累積全店滿額折扣\n\n每一張臉，都值得在久違重逢時，散發自然柔和的光澤。\n\n立即補貨 ASTALIFT 純骨膠原美肌飲 👉🏻 Link in bio\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。", "threadsCaption": "距離年初一還有十二天，晚上回到家最喜歡這段小小的留白：卸完妝擦好保濕，睡前喝一支冰鎮的 ASTALIFT 純骨膠原美肌飲再關燈。\n\n46 卡路里桃子乳酪味很順口，每天三十秒的溫柔堅持，足夠讓自己在拜年見親友那天，由內而外透出自然明亮的好狀態。"}, {"id": "post-8", "num": "08", "date": "2027/01/28（四）", "shortDate": "01/28", "time": "19:30–20:30 HKT", "title": "輕裝赴約｜三件選物，把好狀態帶進整個新年假期", "product": "soel 精華油 × Yanlili 01 面膜 × elaceite 28 日組", "format": "輪播 3 頁", "track": "輕裝美學帖", "campaign": "假期輕裝選物", "slides": [{"label": "封面｜減輕行李・留住水潤", "filename": "final_slide1_1080x1350.png", "src": "assets/p08_s01.jpg"}, {"label": "三件選物｜由早到晚周全照顧", "filename": "final_slide2_1080x1350.png", "src": "assets/p08_s02.jpg"}, {"label": "輕裝迎新｜滿額禮遇與紅豆眼枕", "filename": "final_slide3_1080x1350.png", "src": "assets/p08_s03.jpg"}], "igCaption": "【輕裝赴約｜三件選物，把好狀態帶進整個新年假期】\n\n無論今年準備短途外遊，還是留港回娘家走親戚，\n最理想的行李，是精簡輕盈，同時每一件都能在旅途中真實派上用場。\n\n為妳整理好三款體積小巧、卻能由早到晚細心照顧全身的輕裝選物：\n\n▎soel｜LIVING-OIL SERUM\n榮獲日本 Cosme Kitchen 精華油部門 No.1，以高純度冷壓芝麻籽油揉合角鯊烷、甘油與 30 種植萃精華。旅途中混 1 滴入粉底呈現柔潤奶油肌、睡前薄塗鎖水修護、吹乾後輕抹髮尾增添自然光澤，質地輕盈、潤而不膩，一瓶多用。\n\n▎Yanlili 妍理理｜01 依蘭人參抗倦容面膜\n以漢方草本「補氣」概念為靈感，專注角質層即時保濕。行程結束卸妝後敷上十五分鐘，讓淡雅依蘭香氣伴隨水潤滲透，隔天上妝自然服貼透亮。\n\n▎elaceite｜潤澤平衡 28 日組（1 個月 HK$598｜3 個月 HK$1,500）\n每盒 30 包、每包 4 顆獨立三角包設計。按出發日數隨手抓幾包放進隨身手袋，邊享受假期邊維持穩定的每日內在滋養。（高純度膠原精萃鈣含魚類來源成分，對魚類過敏者請先留意。）\n\n把行李收得輕盈，把好狀態安心帶在身邊，祝妳擁有一個溫柔明亮的新年假期。\n\n立即探索輕裝假期選物 👉🏻 Link in bio\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為假期夜晚多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。", "threadsCaption": "今年收過年旅行袋特別俐落，只放了三件由早到晚都用得上的常備選物：\n\n一瓶從混粉底、睡前修護到抹髮尾都能搞定的 soel 精華油、幾片晚間補水的人參面膜，再加上按出發日數抓進手袋的 elaceite 獨立三角包。行李輕盈不少，整個假期的肌膚和精神都維持在最舒服的狀態。"}]}</script>
+<script type="application/json" id="review-data">{"brand": "evenif", "handle": "@even.if_official", "totalPosts": 8, "totalSlides": 25, "posts": [{"id": "post-1", "num": "01", "date": "2027/01/04（一）", "shortDate": "01/04", "title": "一月養氣｜給新一年透亮而穩定的開始", "format": "輪播 4 頁", "slides": [{"src": "assets/p01_s01.jpg"}, {"src": "assets/p01_s02.jpg"}, {"src": "assets/p01_s03.jpg"}, {"src": "assets/p01_s04.jpg"}], "caption": "【一月養氣｜給新一年透亮而穩定的開始】\n\n季節流轉，狀態會變，\n照顧自己的方式，也可以隨之調整。\n\n踏入一月第一個工作週，\n給自己一點時間，把節奏慢慢收回來。\n不需要繁複的層層疊加，只需要每晚睡前三十秒的小習慣，讓肌膚與精神一同回到清朗明亮的狀態。\n\n▎ASTALIFT｜10000毫克純骨膠原美肌飲（30ml × 10 支｜HK$270）\n\n十二月陪伴最多客人走過歲末的日常選物。\n源自日本富士膠片科研，將高純度滋養濃縮進輕巧小瓶，開瓶即可享用：\n\n・高純度支撐｜每支蘊含 10,000mg 日本低分子純骨膠原胜肽，配搭鳥氨酸與 250mg 維他命 C，由內協助膠原合成與提亮\n・清新輕盈口感｜100% 濾除魚腥味的桃子乳酪風味，每支僅 46 卡路里、零脂肪，無添加防腐劑、人工色素與激素\n・睡前黃金時刻｜建議每晚睡前搖勻飲用 1 支（初期加強每日 1 支，穩定保養可兩日 1 支），冰鎮後口感更清甜順口\n\n先安頓內在，再迎接新一年每一場見面。\n十二月已開始飲用第一盒的妳，也正好趁這星期替一月補齊兩至三盒份量，讓好狀態平穩接續。\n\n立即探索 ASTALIFT 純骨膠原美肌飲 👉🏻 Link in bio\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。"}, {"id": "post-2", "num": "02", "date": "2027/01/07（四）", "shortDate": "01/07", "title": "冬夜放鬆儀式｜讓肌膚、身體與雙眼一同好好休息", "format": "單圖", "slides": [{"src": "assets/p02_s01.jpg"}], "caption": "【冬夜放鬆儀式｜讓肌膚、身體與雙眼，一同好好休息】\n\n忙碌充實了一整天，\n讓沐浴後的二十分鐘，成為慢下來、徹底照顧自己的片刻。\n\n從臉部水潤、肩頸木香，到最後五分鐘的眼周暖意，\n三個溫柔銜接的步驟，讓整個人在冬夜裡安穩沉靜下來，翌晨醒來倍感清爽。\n\n🤍 冬夜舒緩 3 步曲：\n\n▎Step 1｜臉部即時補水・Yanlili 妍理理 01 依蘭人參抗倦容面膜\n以漢方草本「補氣」概念為靈感，專注角質層即時保濕。潔面後敷上約 15 分鐘，讓柔和淡雅的依蘭氣息伴隨水潤滲透，替肌膚回復飽滿柔嫩。\n\n▎Step 2｜身體溫潤舒展・Yanlili 妍理理 66 曠鎂木香舒活乳\n沐浴後取適量輕柔塗抹於肩頸與四肢，沉穩靜謐的木質香氣緩緩散開，溫柔安撫白天的緊繃節奏，讓身體慢慢進入休息狀態。\n\n▎Step 3｜睡前五分鐘暖敷加配・北麓草水 季節限定紅豆眼枕\n結帳時順手多加一份睡前溫熱：將飽滿小豆結合北海道椴松木屑與薰衣草，輕搖後以微波爐 500W 加熱 20 秒，以棉布巾包裹確認溫度舒適，除下隱形眼鏡後閉眼敷約 5 分鐘（用後置通風處、每次間隔至少 6 小時，每個開封後約 5 日更換）。\n\n卸下整天的忙碌，讓肌膚與自己，一同好好休息。\n\n立即探索冬夜舒緩選物 👉🏻 Link in bio\n你平時睡前最鍾意點樣放鬆？「1️⃣ 敷保濕面膜」、「2️⃣ 搽木香身體乳」、「3️⃣ 順手加個紅豆眼枕暖敷五分鐘」？留言話我知 👇\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。"}, {"id": "post-3", "num": "03", "date": "2027/01/11（一）", "shortDate": "01/11", "title": "日常保養｜為何越簡單，越容易看見改變？", "format": "輪播 4 頁", "slides": [{"src": "assets/p03_s01.jpg"}, {"src": "assets/p03_s02.jpg"}, {"src": "assets/p03_s03.jpg"}, {"src": "assets/p03_s04.jpg"}], "caption": "【日常保養｜為何越簡單，越容易看見改變？】\n\n懂得回應身體當下的需要，才是長久養護的起點。\n當日常補給足夠輕盈順手，照顧自己便會自然融入每一天的出發之前。\n\n▎elaceite｜全方位內在補給・潤澤平衡 28 日組\n\n來自台灣醫學級品牌 elaceite，把皇牌四款日常補健品（蔓越莓肌能調理膠囊、高純度膠原精萃鈣、葡萄果肌能亮采膠囊、鈣鎂基礎平衡膠囊）收進一只輕巧的獨立三角包。品名為 28 日組，實際每盒 30 包、每包 4 顆，隨手放進手袋，飯後配水即可完成。\n\n✨ 情況 1｜想先體驗獨立小包的輕盈節奏\n➔ 選擇「1 個月組｜HK$598」，從容感受每日四顆的周全滋養\n\n🌿 情況 2｜想穩定陪伴冬末至初春換季期\n➔ 選擇最多熟客回購的「3 個月組｜HK$1,500（節省 HK$294）」，讓好狀態平穩延續\n\n🤍 情況 3｜已把每日一包養成自然習慣\n➔ 選擇「6 個月組｜HK$2,880（約八折）」或「12 個月組｜HK$5,500（約七七折）」，一次備齊長遠滋養，讓整個上半年持續在線\n\n（安心提醒：組合內高純度膠原精萃鈣含魚類來源成分，對魚類過敏者請先留意；如同時服用其他綜合維他命或藥物，建議先核對成分標籤或向醫護人員查詢。）\n\n立即探索 28 日組份量方案 👉🏻 Link in bio\n你平常食補健品最鍾意邊種設計？「1️⃣ 獨立小包隨身帶」、「2️⃣ 放喺屋企慢慢食」？留言話我知 👇\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。"}, {"id": "post-4", "num": "04", "date": "2027/01/14（四）", "shortDate": "01/14", "title": "2027 農曆新年｜從冬日細心養護，到新一年體面相聚", "format": "輪播 5 頁", "slides": [{"src": "assets/p04_s01.jpg"}, {"src": "assets/p04_s02.jpg"}, {"src": "assets/p04_s03.jpg"}, {"src": "assets/p04_s04.jpg"}, {"src": "assets/p04_s05.jpg"}], "caption": "【2027 農曆新年｜從冬日細心養護，到新一年體面相聚】\n\n送禮最動人的地方，\n在於對方打開的那一刻，便能感受到這份心意會真實陪伴在往後的日常裡。\n\n距離二月六日年初一還有三個星期。\n往左滑動，按過年最常相聚的三類對象，替妳預先挑出體面又實用的日台德賀年選物：\n\n▎🎁 Slide 2｜帶去團年飯與主人家餐桌\n・elaceite 24:01 無醇白葡萄氣泡酒（HK$368）｜德國百年酒廠單一品種 Riesling 低溫脫醇，0.0% 酒精保留清脆果香與細密氣泡，讓席間每位親友都能自在舉杯\n\n▎🎁 Slide 3｜送給重視日常保養的媽媽與長輩\n・ASTALIFT 10000毫克純骨膠原美肌飲（HK$270）｜每支含 10,000mg 日本純骨膠原胜肽與桃子乳酪清新風味，讓長輩每晚只需三十秒，輕鬆維持明亮好氣色\n・elaceite 潤澤平衡 28 日組（HK$598 起）｜台灣醫學級品牌獨立三角包，一盒收齊皇牌四款日常補健品，體面大方且便於攜帶（含魚類來源成分，送禮前可先留意收禮人飲食習慣）\n\n▎🎁 Slide 4｜送給同齡閨蜜與新手媽媽好友\n・soel LIVING-OIL SERUM｜日本 Cosme Kitchen 精華油部門 No.1，高純度冷壓芝麻籽油由妝前護到髮尾，給肌膚潤而不膩的滋養\n・Yanlili 01 依蘭人參抗倦容面膜｜聚會後敷上十五分鐘，以柔和依蘭香氣與角質層保濕，重現飽滿水潤感\n・亦可為她順手多搭一份北麓草水紅豆眼枕，讓假期夜晚多五分鐘溫熱暖敷\n\n為摯愛挑選一份貼心好禮，也記得好好犒賞過去一年努力的自己。\n\n立即探索 2027 賀年選物專區 👉🏻 Link in bio\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），自留或作小禮物加配皆宜。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。"}, {"id": "post-5", "num": "05", "date": "2027/01/18（一）", "shortDate": "01/18", "title": "團年舉杯｜0.0% 酒精，同樣透亮的歡聚微光", "format": "單圖", "slides": [{"src": "assets/p05_s01.jpg"}], "caption": "【團年舉杯｜0.0% 酒精，同樣透亮的歡聚微光】\n\n團年飯與開年飯最珍貴的片刻，\n莫過於最後一道菜上桌時，滿座家人一同舉杯，讓清脆的碰杯聲為新一年揭開序幕。\n\n當餐桌上備好一瓶冰涼透亮的 24:01，\n無論是準備駕車送長輩回家的家人、正值孕哺期的親友，還是平時習慣清淡飲食的長輩，都能端起同一抹輕盈氣泡，自在同慶。\n\n▎elaceite｜24:01 無醇白葡萄氣泡酒（750ml｜HK$368）\n\n與德國百年酒廠共同策劃，嚴選單一品種 Riesling 釀造，再經真空低溫脫醇工藝溫和去除酒精，做到 0.0% 酒精卻完整保留葡萄酒的立體層次：\n\n・清冽果香｜入口嚐到清脆青蘋果與熟甜白桃氣息，尾韻帶著一抹淡雅白花香，清爽宜人\n・冰鎮品飲｜建議冷藏至 6–8°C 享用，配搭豐盛盆菜、臘味與各式賀年菜式，細密氣泡俐落帶出鮮香、收斂油潤\n・新年雙瓶安排｜一瓶留給自家團年餐桌，一瓶初二初三帶去親友家拜年，讓每一場相聚都優雅盡興\n\n清醒與歡聚，本就相得益彰。\n這個農曆新年，為餐桌留兩瓶 24:01，把輕盈透亮的微光留給每一位摯愛。\n\n🎁 單瓶 HK$368｜同步備齊兩瓶，一瓶自家團年、一瓶體面赴約\n立即選購 👉🏻 Link in bio\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。"}, {"id": "post-6", "num": "06", "date": "2027/01/21（四）", "shortDate": "01/21", "title": "從護膚到養髮｜洗護之外，給髮絲由內而外的豐盈力量", "format": "輪播 4 頁", "slides": [{"src": "assets/p06_s01.jpg"}, {"src": "assets/p06_s02.jpg"}, {"src": "assets/p06_s03.jpg"}, {"src": "assets/p06_s04.jpg"}], "caption": "【從護膚到養髮｜洗護之外，給髮絲由內而外的豐盈力量】\n\n為甚麼同樣用心吹整，有些人的髮絲總是自帶柔亮與輕盈感？\n如同養肌需要內外並重，外在洗護與頭皮調理維持潔淨清爽，而髮絲長遠的強韌與光澤，同樣源於日復一日的內在營養滋養。\n\n▎elaceite｜豐盈髮況胺基酸豐盈亮澤膠囊（60 顆｜HK$560）\n\n來自台灣醫學級品牌 elaceite，將配方聚焦於髮絲日常所需的基礎結構營養：\n\n🌿 瑞士豌豆萃取｜純淨植萃來源，適合作為溫和的日常養護\n🤍 半胱氨酸｜回應髮絲結構日常所需的胺基酸補給\n✨ 維他命 B、C、D、E｜均衡補足忙碌日常容易忽略的基礎微量營養\n\n💡 想令日常豐盈與光澤效果更理想，官網已備好兩組人氣配搭，亦可與 28 日組同日補充：\n・外養 × 內補｜「豐盈補給與頭皮重整組合」（膠囊 60 顆 ＋ 北麓草水檜木頭皮護理精華油 60ml｜HK$720，原價 HK$800）\n・鈣質 × 豐髮｜「亮澤膠原雙效組合」（高純度膠原精萃鈣 90 粒 ＋ 豐盈膠囊 60 顆｜HK$950，原價 HK$1,140）\n・既有熟客配搭｜若妳平常已服用「潤澤平衡 28 日組（HK$598）」，利用其中的鈣質配合另購豐髮膠囊，讓頭髮生長與日常豐盈保養更相輔相乘\n\n（安心提醒：同日配搭請按各產品每日建議份量服用，並留意鈣與維他命 C、D、E 等重疊營養素的每日總攝取量。膠原精萃鈣及 28 日組含魚類來源成分，對魚類過敏者請先留意；如正同時服用其他綜合維他命或藥物，建議先核對成分標籤或向醫護人員查詢。）\n\n立即探索豐盈養髮系列 👉🏻 Link in bio\n過年前你準備點樣整理頭髮？「1️⃣ 剪染換新造型」、「2️⃣ 頭皮護理加護髮油」、「3️⃣ 外養加內服雙管齊下」？留言話我知 👇\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。"}, {"id": "post-7", "num": "07", "date": "2027/01/25（一）", "shortDate": "01/25", "title": "迎新倒數｜以透亮好狀態，迎接久違的相聚", "format": "輪播 3 頁", "slides": [{"src": "assets/p07_s01.jpg"}, {"src": "assets/p07_s02.jpg"}, {"src": "assets/p07_s03.jpg"}], "caption": "【迎新倒數｜以透亮好狀態，迎接久違的相聚】\n\n距離二月六日年初一，還有十二天。\n\n歲末的日程總是既充實又熱鬧，\n工作收尾、團年聚餐、置辦年貨，在接連不斷的相聚之間，更值得每晚睡前為自己保留三十秒安靜滋養的片刻。\n\n▎ASTALIFT｜10000毫克純骨膠原美肌飲（30ml × 10 支｜HK$270）\n\n十二月開始養成習慣的妳，手邊那一盒正好進入最後幾支。\n趁著這星期現貨於 2–3 個工作天內順暢發貨，替自己補齊兩至三盒庫存，也順道多留一盒與媽媽分享，讓兩母女一同以明亮飽滿的好氣色迎接初一：\n\n・夜間黃金補給｜建議每日睡前飲用 1 支，配合夜間修復節奏補充 10,000mg 日本純骨膠原胜肽、鳥氨酸與 250mg 維他命 C\n・清甜輕盈風味｜清新桃子乳酪口感、46 卡路里、零脂肪，每天睡前都期待這一口\n・靈活配搭禮遇｜單盒 HK$270，自留補貨或加購給媽媽皆可同步累積全店滿額折扣\n\n每一張臉，都值得在久違重逢時，散發自然柔和的光澤。\n\n立即補貨 ASTALIFT 純骨膠原美肌飲 👉🏻 Link in bio\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為冬夜多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。"}, {"id": "post-8", "num": "08", "date": "2027/01/28（四）", "shortDate": "01/28", "title": "輕裝赴約｜三件選物，把好狀態帶進整個新年假期", "format": "輪播 3 頁", "slides": [{"src": "assets/p08_s01.jpg"}, {"src": "assets/p08_s02.jpg"}, {"src": "assets/p08_s03.jpg"}], "caption": "【輕裝赴約｜三件選物，把好狀態帶進整個新年假期】\n\n無論今年準備短途外遊，還是留港回娘家走親戚，\n最理想的行李，是精簡輕盈，同時每一件都能在旅途中真實派上用場。\n\n為妳整理好三款體積小巧、卻能由早到晚細心照顧全身的輕裝選物：\n\n▎soel｜LIVING-OIL SERUM\n榮獲日本 Cosme Kitchen 精華油部門 No.1，以高純度冷壓芝麻籽油揉合角鯊烷、甘油與 30 種植萃精華。旅途中混 1 滴入粉底呈現柔潤奶油肌、睡前薄塗鎖水修護、吹乾後輕抹髮尾增添自然光澤，質地輕盈、潤而不膩，一瓶多用。\n\n▎Yanlili 妍理理｜01 依蘭人參抗倦容面膜\n以漢方草本「補氣」概念為靈感，專注角質層即時保濕。行程結束卸妝後敷上十五分鐘，讓淡雅依蘭香氣伴隨水潤滲透，隔天上妝自然服貼透亮。\n\n▎elaceite｜潤澤平衡 28 日組（1 個月 HK$598｜3 個月 HK$1,500）\n每盒 30 包、每包 4 顆獨立三角包設計。按出發日數隨手抓幾包放進隨身手袋，邊享受假期邊維持穩定的每日內在滋養。（高純度膠原精萃鈣含魚類來源成分，對魚類過敏者請先留意。）\n\n把行李收得輕盈，把好狀態安心帶在身邊，祝妳擁有一個溫柔明亮的新年假期。\n\n立即探索輕裝假期選物 👉🏻 Link in bio\n\n✨ 睡前暖敷加配選物｜結帳時可順道帶上「北麓草水季節限定紅豆眼枕」（單個 HK$60｜六個套裝 HK$320），為假期夜晚多留五分鐘溫熱森林香氣。\n\n🛒 全店日常滿額優惠\n滿 HK$800｜減 HK$50\n滿 HK$1,200｜享 95 折\n滿 HK$1,800｜享 88 折\n\nEven if, stay intentional － The Art of Living\n把健康放回生活裡。"}]}</script>
 <script>
 (function () {
   const DATA = JSON.parse(document.getElementById("review-data").textContent);
-  const STORAGE_KEY = "evenif_jan2027_approval_v1";
+  const STORAGE_KEY = "evenif_jan2027_ig_approval_v2";
 
   let state = {};
-  try {
-    state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-  } catch (_) { state = {}; }
+  try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) { state = {}; }
 
   const slideIndex = {};
-  const activeTab = {};
-  DATA.posts.forEach(p => {
-    slideIndex[p.id] = 0;
-    activeTab[p.id] = "ig";
-  });
+  DATA.posts.forEach(p => { slideIndex[p.id] = 0; });
 
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
@@ -985,7 +920,7 @@
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2400);
   }
 
   function copyText(text, successMsg) {
@@ -1003,7 +938,7 @@
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); showToast(successMsg); } catch (_) { showToast("無法自動複製，請手動選取文字"); }
+    try { document.execCommand("copy"); showToast(successMsg); } catch (_) { showToast("請手動選取文字複製"); }
     document.body.removeChild(ta);
   }
 
@@ -1025,23 +960,20 @@
       </a>`;
     }).join("");
     rail.querySelectorAll(".nav-chip").forEach(a => {
-      a.addEventListener("click", () => {
-        switchView("list");
-      });
+      a.addEventListener("click", () => switchView("list"));
     });
   }
 
   function renderIGGrid() {
     const grid = document.getElementById("ig-grid");
-    // Reverse chronological order like a real Instagram profile grid (01/28 top-left -> 01/04 bottom)
     const ordered = [...DATA.posts].reverse();
     grid.innerHTML = ordered.map(p => {
       const isCarousel = p.slides.length > 1;
       const carouselIcon = isCarousel
-        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="輪播貼文"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 15V6a2 2 0 0 1 2-2h9"/></svg>`
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 15V6a2 2 0 0 1 2-2h9"/></svg>`
         : "";
-      return `<button type="button" class="grid-tile" data-jump="${p.id}" aria-label="檢視 ${esc(p.shortDate)}：${esc(p.title)}">
-        <img src="${p.slides[0].src}" alt="${esc(p.shortDate)} 封面" loading="lazy" />
+      return `<button type="button" class="grid-tile" data-jump="${p.id}" aria-label="檢視 ${esc(p.shortDate)}">
+        <img src="${p.slides[0].src}" alt="${esc(p.shortDate)}" loading="lazy" />
         <div class="grid-tile-top">
           <span class="grid-badge">${esc(p.shortDate)}</span>
           ${carouselIcon}
@@ -1066,17 +998,22 @@
       const note = (state[p.id] && state[p.id].note) || "";
       const multi = p.slides.length > 1;
 
-      const statusText = st === "approved" ? "已核准" : (st === "revision" ? "待微調" : "待審閱");
+      const statusText = st === "approved" ? "已核准" : (st === "revision" ? "需微調" : "待審閱");
       const statusCls = st === "approved" ? "approved" : (st === "revision" ? "revision" : "");
 
+      const slidesHtml = p.slides.map((s, i) => `
+        <div class="ig-slide" data-slide-idx="${i}">
+          <img src="${s.src}" alt="${esc(p.shortDate)} 第 ${i + 1} 頁" ${i > 0 ? 'loading="lazy"' : ''} />
+        </div>`).join("");
+
       const dotsHtml = multi
-        ? `<div class="ig-dots">${p.slides.map((_, i) => `<button type="button" class="ig-dot ${i === 0 ? "active" : ""}" data-dot="${i}" aria-label="切換至第 ${i + 1} 頁"></button>`).join("")}</div>`
+        ? `<div class="ig-dots">${p.slides.map((_, i) => `<button type="button" class="ig-dot ${i === 0 ? "active" : ""}" data-dot="${i}" aria-label="第 ${i + 1} 頁"></button>`).join("")}</div>`
         : "";
 
       const filmstripHtml = multi
         ? `<div class="filmstrip">${p.slides.map((s, i) => `
-            <button type="button" class="thumb-btn ${i === 0 ? "active" : ""}" data-thumb="${i}" aria-label="第 ${i + 1} 頁：${esc(s.label)}">
-              <img src="${s.src}" alt="${esc(s.label)}" loading="lazy" />
+            <button type="button" class="thumb-btn ${i === 0 ? "active" : ""}" data-thumb="${i}" aria-label="第 ${i + 1} 頁">
+              <img src="${s.src}" alt="" loading="lazy" />
             </button>`).join("")}</div>`
         : "";
 
@@ -1088,8 +1025,9 @@
             <div class="post-title-group">
               <h2>${esc(p.title)}</h2>
               <div class="post-meta-row">
-                <span class="meta-pill">${esc(p.date)}</span>
-                <span class="meta-pill">${esc(p.format)}</span>
+                <span>${esc(p.date)}</span>
+                <span>·</span>
+                <span>${esc(p.format)}</span>
               </div>
             </div>
           </div>
@@ -1097,7 +1035,6 @@
         </div>
 
         <div class="post-body">
-          <!-- Left: IG 4:5 Feed Mockup -->
           <div>
             <div class="ig-mockup">
               <div class="ig-mock-header">
@@ -1108,17 +1045,17 @@
                     <div class="ig-sub">${esc(p.date)}</div>
                   </div>
                 </div>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#5C5249" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#5C5249" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
               </div>
 
-              <div class="ig-stage" data-role="stage">
-                <img class="ig-slide-img" data-role="main-img" src="${p.slides[0].src}" alt="Post ${p.num} Slide 1" />
+              <div class="ig-stage-wrap">
                 ${multi ? `<div class="slide-counter" data-role="counter">1 / ${p.slides.length}</div>` : ""}
+                <div class="ig-track" data-role="track">${slidesHtml}</div>
                 <button type="button" class="nav-arrow prev" data-role="prev" hidden aria-label="上一頁">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
                 <button type="button" class="nav-arrow next" data-role="next" ${multi ? "" : "hidden"} aria-label="下一頁">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
                 </button>
               </div>
 
@@ -1135,20 +1072,16 @@
             ${filmstripHtml}
           </div>
 
-          <!-- Right: Copy & Client Approval -->
           <div class="copy-panel">
-            <div class="copy-tabs-bar">
-              <div class="copy-tabs" role="tablist">
-                <button type="button" class="copy-tab active" data-copy-tab="ig" role="tab" aria-selected="true">Instagram</button>
-                <button type="button" class="copy-tab" data-copy-tab="threads" role="tab" aria-selected="false">Threads</button>
-              </div>
+            <div class="copy-bar">
+              <span class="copy-heading">貼文文案</span>
               <button type="button" class="btn-copy" data-role="copy-btn">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span>複製</span>
               </button>
             </div>
 
-            <div class="caption-box" data-role="caption-box">${esc(p.igCaption)}</div>
+            <div class="caption-box">${esc(p.caption)}</div>
 
             <div class="approval-box">
               <div class="approval-actions">
@@ -1168,25 +1101,20 @@
       </article>`;
     }).join("");
 
-    // Bind interactions for each card
     DATA.posts.forEach(p => {
       const card = document.getElementById(p.id);
-      const mainImg = card.querySelector('[data-role="main-img"]');
+      const track = card.querySelector('[data-role="track"]');
       const counter = card.querySelector('[data-role="counter"]');
       const prevBtn = card.querySelector('[data-role="prev"]');
       const nextBtn = card.querySelector('[data-role="next"]');
-      const captionBox = card.querySelector('[data-role="caption-box"]');
       const copyBtn = card.querySelector('[data-role="copy-btn"]');
       const badge = card.querySelector('[data-role="status-badge"]');
       const noteInput = card.querySelector('[data-role="note-input"]');
 
-      function setSlide(idx) {
+      function syncIndicators(idx) {
         const max = p.slides.length - 1;
         const clamped = Math.max(0, Math.min(max, idx));
         slideIndex[p.id] = clamped;
-        const s = p.slides[clamped];
-        mainImg.src = s.src;
-        mainImg.alt = `Post ${p.num} Slide ${clamped + 1}`;
         if (counter) counter.textContent = `${clamped + 1} / ${p.slides.length}`;
         if (prevBtn) prevBtn.hidden = clamped === 0;
         if (nextBtn) nextBtn.hidden = clamped === max;
@@ -1194,50 +1122,40 @@
         card.querySelectorAll(".thumb-btn").forEach((b, i) => b.classList.toggle("active", i === clamped));
       }
 
-      if (prevBtn) prevBtn.addEventListener("click", () => setSlide(slideIndex[p.id] - 1));
-      if (nextBtn) nextBtn.addEventListener("click", () => setSlide(slideIndex[p.id] + 1));
+      function goToSlide(idx) {
+        const max = p.slides.length - 1;
+        const clamped = Math.max(0, Math.min(max, idx));
+        track.scrollTo({ left: clamped * track.clientWidth, behavior: "smooth" });
+        syncIndicators(clamped);
+      }
+
+      let scrollRaf = null;
+      track.addEventListener("scroll", () => {
+        if (scrollRaf) cancelAnimationFrame(scrollRaf);
+        scrollRaf = requestAnimationFrame(() => {
+          const w = track.clientWidth || 1;
+          const idx = Math.round(track.scrollLeft / w);
+          if (idx !== slideIndex[p.id]) syncIndicators(idx);
+        });
+      }, { passive: true });
+
+      if (prevBtn) prevBtn.addEventListener("click", () => goToSlide(slideIndex[p.id] - 1));
+      if (nextBtn) nextBtn.addEventListener("click", () => goToSlide(slideIndex[p.id] + 1));
       card.querySelectorAll(".ig-dot").forEach(d => {
-        d.addEventListener("click", () => setSlide(Number(d.getAttribute("data-dot"))));
+        d.addEventListener("click", () => goToSlide(Number(d.getAttribute("data-dot"))));
       });
       card.querySelectorAll(".thumb-btn").forEach(b => {
-        b.addEventListener("click", () => setSlide(Number(b.getAttribute("data-thumb"))));
+        b.addEventListener("click", () => goToSlide(Number(b.getAttribute("data-thumb"))));
       });
 
-      // Swipe support on touch devices
-      let touchStartX = null;
-      const stage = card.querySelector('[data-role="stage"]');
-      stage.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-      stage.addEventListener("touchend", e => {
-        if (touchStartX === null) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        touchStartX = null;
-        if (Math.abs(dx) > 40) setSlide(slideIndex[p.id] + (dx < 0 ? 1 : -1));
-      });
-
-      function openCurrentLightbox() {
-        const s = p.slides[slideIndex[p.id]];
-        openLightbox(s.src, `${p.date} · ${slideIndex[p.id] + 1} / ${p.slides.length}`);
-      }
-      mainImg.addEventListener("click", openCurrentLightbox);
-
-      // Copy tabs
-      card.querySelectorAll(".copy-tab").forEach(tab => {
-        tab.addEventListener("click", () => {
-          const which = tab.getAttribute("data-copy-tab");
-          activeTab[p.id] = which;
-          card.querySelectorAll(".copy-tab").forEach(t => {
-            const isAct = t === tab;
-            t.classList.toggle("active", isAct);
-            t.setAttribute("aria-selected", String(isAct));
-          });
-          captionBox.textContent = which === "ig" ? p.igCaption : p.threadsCaption;
+      card.querySelectorAll(".ig-slide img").forEach((img, idx) => {
+        img.addEventListener("click", () => {
+          openLightbox(img.src, `${p.date} · ${idx + 1} / ${p.slides.length}`);
         });
       });
 
       copyBtn.addEventListener("click", () => {
-        const txt = activeTab[p.id] === "ig" ? p.igCaption : p.threadsCaption;
-        const label = activeTab[p.id] === "ig" ? "Instagram" : "Threads";
-        copyText(txt, `已複製 ${p.shortDate} ${label} 文案`);
+        copyText(p.caption, `已複製 ${p.shortDate} 文案`);
         copyBtn.classList.add("copied");
         copyBtn.querySelector("span").textContent = "已複製";
         setTimeout(() => {
@@ -1246,7 +1164,6 @@
         }, 1600);
       });
 
-      // Approval actions
       function setStatus(newStatus) {
         const prev = (state[p.id] && state[p.id].status) || "pending";
         const resolved = prev === newStatus ? "pending" : newStatus;
@@ -1254,7 +1171,7 @@
         card.querySelector('[data-action="approved"]').classList.toggle("selected", resolved === "approved");
         card.querySelector('[data-action="revision"]').classList.toggle("selected", resolved === "revision");
         badge.className = "status-badge" + (resolved === "approved" ? " approved" : (resolved === "revision" ? " revision" : ""));
-        badge.textContent = resolved === "approved" ? "已核准" : (resolved === "revision" ? "待微調" : "待審閱");
+        badge.textContent = resolved === "approved" ? "已核准" : (resolved === "revision" ? "需微調" : "待審閱");
         const navChip = document.querySelector(`.nav-chip[data-post="${p.id}"]`);
         if (navChip) navChip.setAttribute("data-status", resolved);
         saveState();
@@ -1280,11 +1197,12 @@
     const txt = revision > 0
       ? `已核准 ${approved} / ${DATA.posts.length} · 需微調 ${revision}`
       : `已核准 ${approved} / ${DATA.posts.length}`;
-    document.getElementById("progress-text").textContent = txt;
-    document.getElementById("progress-dot").classList.toggle("done", approved === DATA.posts.length);
+    document.querySelectorAll('[data-role="progress-text"]').forEach(el => { el.textContent = txt; });
+    document.querySelectorAll('[data-role="progress-dot"]').forEach(el => {
+      el.classList.toggle("done", approved === DATA.posts.length);
+    });
   }
 
-  // View Switching
   function switchView(mode) {
     const isGrid = mode === "grid";
     document.getElementById("section-grid").classList.toggle("active", isGrid);
@@ -1300,21 +1218,20 @@
   document.getElementById("btn-view-list").addEventListener("click", () => switchView("list"));
   document.getElementById("btn-view-grid").addEventListener("click", () => switchView("grid"));
 
-  // Export formatted approval summary
-  document.getElementById("btn-export").addEventListener("click", () => {
-    const lines = ["【evenif｜2027 年 1 月 Social Media 審批回覆】", ""];
+  function exportSummary() {
+    const lines = ["【evenif｜2027 年 1 月 Instagram 審批回覆】", ""];
     DATA.posts.forEach(p => {
       const rec = state[p.id] || { status: "pending", note: "" };
       const icon = rec.status === "approved" ? "✅ 已核准" : (rec.status === "revision" ? "✏️ 需微調" : "⏳ 待確認");
-      lines.push(`Post ${p.num}（${p.shortDate}）${p.title}：${icon}`);
+      lines.push(`${p.shortDate} Post ${p.num}｜${p.title}：${icon}`);
       if (rec.note && rec.note.trim()) {
         lines.push(`  └ 意見：${rec.note.trim()}`);
       }
     });
-    copyText(lines.join("\n"), "已複製完整審批結果，可直接貼上 WhatsApp 或 Email 回覆！");
-  });
+    copyText(lines.join("\n"), "已複製審批結果，可直接貼上 WhatsApp 回覆");
+  }
+  document.querySelectorAll('[data-role="export-btn"]').forEach(btn => btn.addEventListener("click", exportSummary));
 
-  // Lightbox
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightbox-img");
   const lbCap = document.getElementById("lightbox-caption");
